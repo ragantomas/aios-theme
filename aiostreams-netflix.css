@@ -2753,26 +2753,43 @@ html.playing [data-ui='top-tabs'] {
   display: none !important;
 }
 
+/* Keep full-screen player overlay 100% clear during playback so video & subtitles are never darkened */
 [data-ui='player-controls'] {
-  background: linear-gradient(
-    180deg,
-    rgb(0 0 0 / 0.78) 0%,
-    rgb(0 0 0 / 0.25) 15%,
-    transparent 30%,
-    transparent 65%,
-    rgb(0 0 0 / 0.48) 82%,
-    rgb(0 0 0 / 0.92) 100%
-  ) !important;
-  transition: opacity 220ms var(--nfx-ease);
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 [data-ui='player-top-bar'],
 [data-ui='player-bottom-bar'] {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Show subtle top/bottom readability gradients ONLY while OSD controls are active */
+[data-ui='player-controls'][data-visible] [data-ui='player-top-bar'] {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.72) 0%,
+    rgb(0 0 0 / 0.25) 55%,
+    transparent 100%
+  ) !important;
+}
+
+[data-ui='player-controls'][data-visible] [data-ui='player-bottom-bar'] {
+  background: linear-gradient(
+    0deg,
+    rgb(0 0 0 / 0.82) 0%,
+    rgb(0 0 0 / 0.36) 58%,
+    transparent 100%
+  ) !important;
+}
+
+[data-ui='player-controls']:not([data-visible]) [data-ui='player-top-bar'],
+[data-ui='player-controls']:not([data-visible]) [data-ui='player-bottom-bar'] {
+  background: transparent !important;
 }
 
 /* Hide noisy technical buttons while keeping all useful playback controls */
