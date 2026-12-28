@@ -47,11 +47,17 @@
      1 = ultra-ľahký TV profil (žiadne prechody ani žiara) */
   --nfx-tv-lite: 0;
 
-  /* Nahradiť názov servera v profilovom menu hornej lišty textom „Zmeniť užívateľa“:
-     1 = zapnuté (vhodné pri viac ako 1 užívateľovi / profile)
-     0 = vypnuté (ponechá pôvodný názov servera, napr. NAS) */
-  --nfx-switch-user-label: 1;
-  --nfx-switch-user-text: 'Zmeniť užívateľa';
+  /* Mobilná horná lišta v štýle Netflix (vľavo logo, vpravo ikony Stiahnuté / Kalendár / Watch Together):
+     1 = zapnuté, 0 = vypnuté */
+  --nfx-mobile-topbar: 1;
+
+  /* Detail titulu na mobile (< 640px):
+     1 = Netflix Mobile štýl (čistý 16:9 rámček pre trailer/obrázok hore, detaily pod ním na tmavom pozadí)
+     0 = celoobrazovkový backdrop za textom (s opraveným safe-area a čitateľnosťou) */
+  --nfx-mobile-detail-box: 1;
+
+  /* Logo vľavo v mobilnej hornej lište (Netflix červené „N“ — dá sa nahradiť vlastným url('...')) */
+  --nfx-mobile-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 44'%3E%3Cpath fill='%23b1060f' d='M0 0h7.8v42.8C5.2 43 2.6 43.4 0 44V0z'/%3E%3Cpath fill='%23b1060f' d='M16.2 0H24v44c-2.6-.6-5.2-1-7.8-1.2V0z'/%3E%3Cpath fill='%23e50914' d='M0 0h7.8L24 44c-2.6-.6-5.2-1-7.8-1.2L0 0z'/%3E%3C/svg%3E");
 
   /* ── Netflix Color Palette (Figma: Netflix Design System 2024) ──────── */
   --nfx-red: #e50914;
@@ -134,6 +140,10 @@
   --nfx-gutter: clamp(1.5rem, 3.5vw, 4rem);
   --nfx-window-buttons-room: 11rem;
   --nfx-search-offset: 7.5rem;
+
+  /* Mobile top bar */
+  --nfx-m-top-h: 3.1rem;
+  --nfx-m-top-offset: env(safe-area-inset-top, 0px);
 
   /* Progress bar */
   --nfx-progress-height: 4px;
@@ -1266,7 +1276,7 @@ html:not([data-tv]) ::-webkit-scrollbar {
     /* Native video hole cutout via clip-path polygon(evenodd) on BOTH page-background
        AND blurred background page (avoids WebKit mask-composite + filter: blur bug,
        and also triggers on [data-ui='item-trailer-hint'] when AetherEngine doesn't set [data-video-hole]). */
-    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])) [data-ui='page-background'],
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])):has([data-page='item']:not([inert])) [data-ui='page-background'],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-ui='page-background'] {
       background: var(--nfx-bg) !important;
       --nfx-mx: max(0px, calc((100vw - var(--nfx-modal-w)) / 2));
@@ -1292,8 +1302,8 @@ html:not([data-tv]) ::-webkit-scrollbar {
       ) !important;
     }
 
-    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])) [data-page][inert][data-back-to]:not([data-page='item']),
-    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])):has([data-page='item'][data-back-to]) [data-page='home'][inert],
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])):has([data-page='item']:not([inert])) [data-page][inert][data-back-to]:not([data-page='item']),
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])):has([data-page='item']:not([inert])):has([data-page='item'][data-back-to]) [data-page='home'][inert],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page][inert][data-back-to]:not([data-page='item']),
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']):has([data-page='item'][data-back-to]) [data-page='home'][inert] {
       --nfx-by: 0px;
@@ -1321,8 +1331,8 @@ html:not([data-tv]) ::-webkit-scrollbar {
     }
 
     @supports (top: calc(1px * attr(x type(<number>), 0))) {
-      html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])) [data-page][inert][data-back-to]:not([data-page='item']),
-      html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])):has([data-page='item'][data-back-to]) [data-page='home'][inert],
+      html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])):has([data-page='item']:not([inert])) [data-page][inert][data-back-to]:not([data-page='item']),
+      html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])):has([data-page='item']:not([inert])):has([data-page='item'][data-back-to]) [data-page='home'][inert],
       html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page][inert][data-back-to]:not([data-page='item']),
       html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']):has([data-page='item'][data-back-to]) [data-page='home'][inert] {
         --nfx-by: calc(1px * attr(data-back-y type(<number>), 0));
@@ -1412,16 +1422,22 @@ html:not([data-tv]) ::-webkit-scrollbar {
     }
 
     /* Reveal the 16:9 header ONLY while a trailer is actively playing
-       (explicit top-level comma selectors — never :has() inside :is()) */
-    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole] [data-page='item']:not([inert]) [data-ui='item-page'],
+       (explicit top-level comma selectors — never :has() inside :is()).
+       Uses var(--nfx-modal-w) instead of cqw on the container itself so the fade
+       always aligns with the modal's 16:9 trailer rather than 100vw. */
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])) [data-page='item']:not([inert]) [data-ui='item-page'],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-page'],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-page'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-page'] {
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-page'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-page'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-page'] {
       background: linear-gradient(
         to bottom,
-        transparent 0,
-        transparent 38cqw,
-        var(--nfx-surface) 56.25cqw
+        rgb(0 0 0 / 0.48) 0,
+        transparent calc(var(--nfx-modal-w) * 0.1),
+        transparent calc(var(--nfx-modal-w) * 0.28),
+        rgb(24 24 24 / 0.64) calc(var(--nfx-modal-w) * 0.44),
+        var(--nfx-surface) calc(var(--nfx-modal-w) * 0.545)
       ) !important;
     }
 
@@ -1434,6 +1450,18 @@ html:not([data-tv]) ::-webkit-scrollbar {
       mask-image: linear-gradient(to bottom, #000 58%, transparent 100%) !important;
       -webkit-mask-composite: source-over !important;
       mask-composite: add !important;
+      transition: opacity 320ms ease;
+    }
+
+    /* Smoothly fade out static backdrop once a trailer is active so it never covers the video */
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'] {
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
 
     html:not([data-tv]):not(.playing)[data-nav='top'] [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='backdrop-frame'] {
@@ -1461,6 +1489,13 @@ html:not([data-tv]) ::-webkit-scrollbar {
       border-radius: var(--nfx-modal-radius) var(--nfx-modal-radius) 0 0;
       background: transparent !important;
       overflow: hidden;
+    }
+
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-page']) [data-ui='item-trailer'] video,
+    html:not([data-tv]):not(.playing)[data-nav='top'] [data-page='item']:not([inert]) [data-ui='trailer-preview-video'] {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
     }
 
     html:not([data-tv])[data-nav='top'] [data-page='item']:not([inert]) [data-ui='item-trailer-hint'] {
@@ -1590,6 +1625,17 @@ html:not([data-tv]) ::-webkit-scrollbar {
       height: clamp(22rem, 56vh, 42rem) !important;
       -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%) !important;
       mask-image: linear-gradient(to bottom, #000 55%, transparent 100%) !important;
+      transition: opacity 320ms ease;
+    }
+
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-backdrop'] {
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
   }
 }
@@ -1608,8 +1654,8 @@ html:not([data-tv]) ::-webkit-scrollbar {
 /* Zero-mask / zero-clip-path trailer passthrough for iPad touch (WKWebView + AetherEngine) */
 @media (min-width: 1024px) and (pointer: coarse) {
   @container style(--nfx-modal: 1) {
-    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])) [data-page][inert][data-back-to]:not([data-page='item']),
-    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])):has([data-page='item'][data-back-to]) [data-page='home'][inert],
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])):has([data-page='item']:not([inert])) [data-page][inert][data-back-to]:not([data-page='item']),
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])):has([data-page='item']:not([inert])):has([data-page='item'][data-back-to]) [data-page='home'][inert],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page][inert][data-back-to]:not([data-page='item']),
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']):has([data-page='item'][data-back-to]) [data-page='home'][inert] {
       visibility: hidden !important;
@@ -1618,17 +1664,19 @@ html:not([data-tv]) ::-webkit-scrollbar {
       clip-path: none !important;
     }
 
-    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])) [data-ui='page-background'],
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])):has([data-page='item']:not([inert])) [data-ui='page-background'],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-ui='page-background'] {
       background: transparent !important;
       -webkit-clip-path: none !important;
       clip-path: none !important;
     }
 
-    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole] [data-page='item']:not([inert]) [data-ui='item-page'],
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])) [data-page='item']:not([inert]) [data-ui='item-page'],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-page'],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-page'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-page'] {
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-page'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-page'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-page'] {
       box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 0 0 100vmax rgb(12 12 12 / 0.92), 0 36px 88px -18px rgb(0 0 0 / 0.95) !important;
     }
   }
@@ -1914,6 +1962,150 @@ html:not([data-tv]) ::-webkit-scrollbar {
     color: #ffffff !important;
   }
 
+  /* ── 1b. Netflix Mobile Top Bar (Logo Left | Downloads, Calendar, Party Right) ── */
+  @container style(--nfx-mobile-topbar: 1) {
+    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) {
+      --nfx-m-top-offset: calc(env(safe-area-inset-top, 0px) + var(--nfx-m-top-h));
+    }
+
+    /* Keep mobile-nav wrappers free of containing blocks so fixed top-bar items anchor to viewport */
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'],
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] > div,
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] > .glass-surface {
+      transform: none !important;
+      filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      perspective: none !important;
+      contain: none !important;
+      overflow: visible !important;
+      will-change: auto !important;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav']::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nfx-m-top-offset);
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgb(14 14 14 / 0.96) 0%,
+        rgb(14 14 14 / 0.88) 78%,
+        rgb(14 14 14 / 0.72) 100%
+      );
+      border-bottom: 1px solid rgb(255 255 255 / 0.07);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      backdrop-filter: blur(18px) saturate(1.4);
+      pointer-events: auto;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav']::after {
+      content: '';
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 0.625rem);
+      inset-inline-start: calc(1rem + env(safe-area-inset-left, 0px));
+      width: 7.5rem;
+      height: 1.85rem;
+      z-index: 2;
+      background-image: var(--nfx-mobile-logo);
+      background-repeat: no-repeat;
+      background-position: left center;
+      background-size: contain;
+      pointer-events: none;
+    }
+
+    /* Real clickable icon-only buttons moved from mobile-nav to top-right */
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] [data-ui='mobile-nav-item']:is([data-name='downloads'], [data-name='calendar'], [data-name='party']) {
+      display: inline-flex !important;
+      position: fixed !important;
+      top: calc(env(safe-area-inset-top, 0px) + 0.3rem) !important;
+      bottom: auto !important;
+      left: auto !important;
+      z-index: 3 !important;
+      width: 2.5rem !important;
+      min-width: 2.5rem !important;
+      max-width: 2.5rem !important;
+      height: 2.5rem !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 9999px !important;
+      background: transparent !important;
+      color: rgb(255 255 255 / 0.88) !important;
+      font-size: 0 !important;
+      line-height: 0 !important;
+      gap: 0 !important;
+      transition: background-color 150ms ease, transform 120ms ease, color 150ms ease;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] [data-ui='mobile-nav-item']:is([data-name='downloads'], [data-name='calendar'], [data-name='party']) > span:not(:has(svg)) {
+      display: none !important;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] [data-ui='mobile-nav-item']:is([data-name='downloads'], [data-name='calendar'], [data-name='party']) svg {
+      width: 1.3rem !important;
+      height: 1.3rem !important;
+      font-size: 1.3rem !important;
+      flex: none !important;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] [data-ui='mobile-nav-item']:is([data-name='downloads'], [data-name='calendar'], [data-name='party'])[aria-current='page'] {
+      background: rgb(229 9 20 / 0.22) !important;
+      box-shadow: inset 0 0 0 1px rgb(229 9 20 / 0.75) !important;
+      color: #ffffff !important;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] [data-ui='mobile-nav-item']:is([data-name='downloads'], [data-name='calendar'], [data-name='party']):active {
+      background: rgb(255 255 255 / 0.14) !important;
+      transform: scale(0.92);
+    }
+
+    /* Slot order left-to-right: downloads -> calendar -> party */
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] [data-ui='mobile-nav-item'][data-name='party'] {
+      inset-inline-end: calc(0.65rem + env(safe-area-inset-right, 0px)) !important;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] [data-ui='mobile-nav-item'][data-name='calendar'] {
+      inset-inline-end: calc(3.35rem + env(safe-area-inset-right, 0px)) !important;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] [data-ui='mobile-nav-item'][data-name='downloads'] {
+      inset-inline-end: calc(6.05rem + env(safe-area-inset-right, 0px)) !important;
+    }
+
+    /* Collapse right-side gaps if party or calendar isn't rendered */
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav']:not(:has([data-ui='mobile-nav-item'][data-name='party'])) [data-ui='mobile-nav-item'][data-name='calendar'] {
+      inset-inline-end: calc(0.65rem + env(safe-area-inset-right, 0px)) !important;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav']:not(:has([data-ui='mobile-nav-item'][data-name='party'])) [data-ui='mobile-nav-item'][data-name='downloads'] {
+      inset-inline-end: calc(3.35rem + env(safe-area-inset-right, 0px)) !important;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav']:not(:has([data-ui='mobile-nav-item'][data-name='calendar'])) [data-ui='mobile-nav-item'][data-name='downloads'] {
+      inset-inline-end: calc(3.35rem + env(safe-area-inset-right, 0px)) !important;
+    }
+
+    html:not([data-tv]):not(.playing) [data-ui='mobile-nav']:not(:has([data-ui='mobile-nav-item'][data-name='party'])):not(:has([data-ui='mobile-nav-item'][data-name='calendar'])) [data-ui='mobile-nav-item'][data-name='downloads'] {
+      inset-inline-end: calc(0.65rem + env(safe-area-inset-right, 0px)) !important;
+    }
+
+    /* Hide duplicates from the "You" drawer since they now live in the top bar */
+    html:not([data-tv]):not(.playing) [data-ui='account-menu-page']:is([data-name='downloads'], [data-name='calendar'], [data-name='party']) {
+      display: none !important;
+    }
+
+    /* Top clearance for browsing pages when mobile-nav is present */
+    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page]:not([data-page='home']):not([data-page='item']):not([data-page='player']):not([data-page='sign-in']),
+    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page='home']:not(:has([data-ui='hero'])) {
+      padding-top: calc(var(--nfx-m-top-offset) + 0.35rem) !important;
+    }
+  }
+
   /* Responsive card sizes & spacing */
   html:not([data-tv]) [data-page='home'] [data-ui='poster-card-image'],
   html:not([data-tv]) [data-page='home'] [data-ui='wide-card-image'] {
@@ -1959,7 +2151,7 @@ html:not([data-tv]) ::-webkit-scrollbar {
 /* ── 2. Phone Home (< 640px) — Vertical Rounded Hero Card ───────────── */
 @media (max-width: 639.98px) {
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) {
-    margin: calc(env(safe-area-inset-top, 0px) + 0.75rem) 1rem 1.25rem !important;
+    margin: calc(var(--nfx-m-top-offset) + 0.5rem) 1rem 1.25rem !important;
     width: calc(100% - 2rem) !important;
     height: min(118vw, 31rem) !important;
     border-radius: 14px !important;
@@ -2027,15 +2219,47 @@ html:not([data-tv]) ::-webkit-scrollbar {
 
 /* ── 3. Phone Title Detail (< 640px) — Figma Details Screen ─────────── */
 @media (max-width: 639.98px) {
+  /* Shared phone detail improvements (both modes) */
   html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop'] {
     left: 0 !important;
     width: 100% !important;
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%) !important;
-    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%) !important;
+    transition: opacity 320ms ease;
   }
 
-  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop-shade'][data-name='side'] {
-    display: none;
+  /* Smoothly fade out static backdrop when a trailer is playing */
+  html:not([data-tv]):not(.playing)[data-video-hole]:not(:has([data-ui='mini-player'])) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+  html:not([data-tv]):not(.playing):has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+  html:not([data-tv]):not(.playing):has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+  html:not([data-tv]):not(.playing):has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+  html:not([data-tv]):not(.playing):has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+  html:not([data-tv]):not(.playing):has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-backdrop'] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Compact pill for trailer full-screen controls button */
+  html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-trailer-hint'] button[data-name='controls'] {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0 !important;
+    padding: 0.35rem 0.75rem !important;
+    border-radius: 9999px !important;
+    background: rgb(24 24 24 / 0.76) !important;
+    border: 1px solid rgb(255 255 255 / 0.45);
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-trailer-hint'] button[data-name='controls']::after {
+    content: 'Full screen';
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert]) [data-ui='item-trailer-hint'] button[data-name='controls']::after {
+    content: 'Celá obrazovka';
   }
 
   /* Clean vertical Netflix order: Header -> Episodes -> Similar -> Cast -> Details */
@@ -2044,6 +2268,7 @@ html:not([data-tv]) ::-webkit-scrollbar {
     flex-direction: column;
     gap: 1.5rem;
     padding-inline: 1rem !important;
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   html:not([data-tv]) [data-ui='item-page']:not([data-type='BoxSet']) > [data-ui='item-body'] > * {
@@ -2096,7 +2321,12 @@ html:not([data-tv]) ::-webkit-scrollbar {
     border-radius: var(--nfx-btn-radius);
   }
 
-  /* Quick action icon buttons styled as dark circular discs */
+  /* Quick action icon buttons evenly distributed & styled as dark circular discs */
+  html:not([data-tv]) [data-ui='item-quick-actions'] {
+    width: 100%;
+    justify-content: space-around;
+  }
+
   html:not([data-tv]) [data-ui='item-quick-actions'] [data-ui='item-action'],
   html:not([data-tv]) [data-name='item-more'] [data-ui='item-action'] {
     width: var(--nfx-item-btn-size);
@@ -2111,12 +2341,138 @@ html:not([data-tv]) ::-webkit-scrollbar {
   html:not([data-tv]) [data-name='item-more'] [data-ui='external-links'] {
     justify-content: center;
   }
+
+  /* Mode 1 (default): Netflix Mobile 16:9 top frame for image & trailer */
+  @container style(--nfx-mobile-detail-box: 1) {
+    html:not([data-tv]) [data-page='item'] {
+      padding-top: 0 !important;
+    }
+
+    html:not([data-tv]) [data-ui='item-page'] {
+      background: transparent !important;
+      padding-top: 0 !important;
+    }
+
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop'] {
+      position: absolute !important;
+      top: var(--nfx-m-top-offset) !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: auto !important;
+      width: 100% !important;
+      height: 56.25vw !important;
+      max-height: 56.25vw !important;
+      -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%) !important;
+      mask-image: linear-gradient(to bottom, #000 80%, transparent 100%) !important;
+    }
+
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop'] [data-ui='backdrop-frame'],
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop-image'] {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      object-fit: cover !important;
+    }
+
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop-shade'] {
+      display: none !important;
+    }
+
+    html:not([data-tv]):not(.playing):has([data-page='item']:not([inert]) [data-ui='item-page']) [data-ui='item-trailer'] {
+      position: fixed !important;
+      top: var(--nfx-m-top-offset) !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: auto !important;
+      width: 100vw !important;
+      height: 56.25vw !important;
+      aspect-ratio: 16 / 9 !important;
+      overflow: hidden !important;
+      background: transparent !important;
+    }
+
+    html:not([data-tv]):not(.playing):has([data-page='item']:not([inert]) [data-ui='item-page']) [data-ui='item-trailer'] video,
+    html:not([data-tv]):not(.playing) [data-page='item']:not([inert]) [data-ui='trailer-preview-video'] {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+
+    html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-trailer-hint'] {
+      position: absolute !important;
+      top: var(--nfx-m-top-offset) !important;
+      left: 0 !important;
+      right: 0 !important;
+      height: 56.25vw !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+      padding: 0.6rem 0.75rem !important;
+      background: linear-gradient(180deg, rgb(0 0 0 / 0.6) 0%, transparent 45%, rgb(20 20 20 / 0.85) 100%) !important;
+      z-index: 5 !important;
+    }
+
+    html:not([data-tv]) [data-ui='item-page']:not([data-type='BoxSet']) > [data-ui='item-body'] {
+      position: relative;
+      z-index: 4;
+      margin-top: calc(var(--nfx-m-top-offset) + 56.25vw) !important;
+      padding-top: 1rem !important;
+      background: var(--nfx-bg) !important;
+    }
+
+    html:not([data-tv]) [data-ui='item-page']:not([data-type='BoxSet']) > [data-ui='item-body']::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -2.25rem;
+      height: 2.25rem;
+      background: linear-gradient(to bottom, transparent, var(--nfx-bg));
+      pointer-events: none;
+    }
+
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-header'] {
+      align-items: flex-start !important;
+      text-align: left !important;
+      gap: 0.55rem !important;
+    }
+
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-logo'] {
+      max-height: 3.75rem !important;
+      max-width: 72% !important;
+      margin-inline: 0 !important;
+      object-position: left center !important;
+    }
+
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-meta'],
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-genres'] {
+      justify-content: flex-start !important;
+    }
+  }
+
+  /* Mode 0: Classic full-bleed backdrop behind text (with safe-area & top-bar fix) */
+  @container style(--nfx-mobile-detail-box: 0) {
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop'] {
+      -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 96%) !important;
+      mask-image: linear-gradient(to bottom, #000 45%, transparent 96%) !important;
+    }
+
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop-shade'][data-name='side'] {
+      display: none;
+    }
+
+    html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-trailer-hint'] {
+      padding-top: calc(var(--nfx-m-top-offset) + 0.6rem) !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+      background: linear-gradient(180deg, rgb(0 0 0 / 0.68) 0%, transparent 45%) !important;
+    }
+  }
 }
 
 /* ── 4. Tablet Layout (640px – 1023.98px) ───────────────────────────── */
 @media (min-width: 640px) and (max-width: 1023.98px) {
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) {
-    margin: 0.75rem 1rem 0 !important;
+    margin: calc(var(--nfx-m-top-offset) + 0.5rem) 1rem 0 !important;
     width: auto !important;
     height: min(30rem, max(20rem, calc((100vw - 2rem) / var(--nfx-hero-art-ratio)))) !important;
     border-radius: 1.25rem !important;
@@ -2171,6 +2527,24 @@ html:not([data-tv]) ::-webkit-scrollbar {
     height: clamp(18rem, 48vw, 24rem) !important;
     -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%) !important;
     mask-image: linear-gradient(to bottom, #000 58%, transparent 100%) !important;
+    transition: opacity 320ms ease;
+  }
+
+  html:not([data-tv]):not(.playing)[data-video-hole]:not(:has([data-ui='mini-player'])) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+  html:not([data-tv]):not(.playing):has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+  html:not([data-tv]):not(.playing):has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+  html:not([data-tv]):not(.playing):has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+  html:not([data-tv]):not(.playing):has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
+  html:not([data-tv]):not(.playing):has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-backdrop'] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-trailer-hint'] {
+    padding-top: calc(var(--nfx-m-top-offset) + 0.6rem) !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.6) 0%, transparent 45%) !important;
   }
 
   html:not([data-tv]) [data-ui='item-page'] [data-ui='item-body'] {
@@ -3224,6 +3598,25 @@ video::cue {
   html:not([data-tv]) [data-ui='player-middle-button']:is([data-name='previous'], [data-name='next']) {
     display: none !important;
   }
+
+  /* Prevent stuck Radix UI tooltips on touch devices after closing player menus */
+  html.playing .UI-Tooltip__root,
+  html.playing [data-radix-popper-content-wrapper]:has(.UI-Tooltip__root) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (hover: none) {
+  html:not([data-tv]) .UI-Tooltip__root,
+  html:not([data-tv]) [data-radix-popper-content-wrapper]:has(.UI-Tooltip__root) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
 }
 
 /* Landscape mobile/tablet: Netflix-style text labels beside bottom icons */
@@ -3565,36 +3958,6 @@ img[data-ui='version-badge'] {
 
 [data-ui='top-menu-page'] svg {
   color: var(--nfx-text-muted);
-}
-
-/* Replace server name under username in top profile dropdown (--nfx-switch-user-label: 1) */
-@container style(--nfx-switch-user-label: 1) {
-  [data-ui='top-menu-profile']:not(:has(> :not(svg):first-child > :nth-child(2))) > :nth-child(2):not(svg),
-  [data-ui='top-menu-profile'] > :not(svg):first-child:has(> :nth-child(2)) > :nth-child(2):not(svg) {
-    font-size: 0 !important;
-    line-height: 0 !important;
-  }
-
-  [data-ui='top-menu-profile']:not(:has(> :not(svg):first-child > :nth-child(2))) > :nth-child(2):not(svg) > *,
-  [data-ui='top-menu-profile'] > :not(svg):first-child:has(> :nth-child(2)) > :nth-child(2):not(svg) > * {
-    display: none !important;
-  }
-
-  [data-ui='top-menu-profile']:not(:has(> :not(svg):first-child > :nth-child(2))) > :nth-child(2):not(svg)::after,
-  [data-ui='top-menu-profile'] > :not(svg):first-child:has(> :nth-child(2)) > :nth-child(2):not(svg)::after {
-    content: var(--nfx-switch-user-text, 'Zmeniť užívateľa');
-    display: block;
-    font-size: 0.8125rem;
-    line-height: 1.35;
-    font-weight: 500;
-    color: var(--nfx-text-muted);
-    transition: color 150ms ease;
-  }
-
-  [data-ui='top-menu-profile']:is(:hover, :focus-visible):not(:has(> :not(svg):first-child > :nth-child(2))) > :nth-child(2):not(svg)::after,
-  [data-ui='top-menu-profile']:is(:hover, :focus-visible) > :not(svg):first-child:has(> :nth-child(2)) > :nth-child(2):not(svg)::after {
-    color: #ffffff;
-  }
 }
 
 /* ── 4. Search Input, Forms, Toasts & Mini Player ───────────────────── */
