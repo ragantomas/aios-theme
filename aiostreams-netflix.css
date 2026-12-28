@@ -36,14 +36,6 @@
      0 = klasický celostránkový detail titulu v Netflix farbách */
   --nfx-modal: 1;
 
-  /* TOP 10 riadky na PC s veľkými obrysovými číslami 1–10:
-     0 = vypnuté, 1 = iba 1. katalógový riadok, 2 = prvé 2 katalógové riadky */
-  --nfx-top10-rows: 2;
-
-  /* Červený rohový štítok "TOP 10" na plagátoch v Top 10 riadkoch
-     (0 = vypnuté kvôli prekrytiu vlastných RPDB/kvalita odznakov) */
-  --nfx-top10-badge: 0;
-
   /* Odznak s počtom nepozretých epizód na seriálových plagátoch */
   --nfx-unwatched: 1;
 
@@ -668,7 +660,6 @@ html:not([data-tv]) ::-webkit-scrollbar {
    - Classic full-bleed 16:9 hero (toggleable to rounded card via
      --nfx-pc-hero-rounded: 1)
    - Media rows, responsive card counts & Netflix hover preview popup
-   - TOP 10 rows with giant outlined 1–10 numbers + corner badge
    - Centered Pop-up Modal title detail (toggleable via --nfx-modal: 0)
    - Search results expanded into clean grid
    ========================================================================== */
@@ -1248,186 +1239,7 @@ html:not([data-tv]) ::-webkit-scrollbar {
   margin-top: calc(var(--nfx-prev-h) * var(--nfx-preview-shift) * -1 - 9rem);
 }
 
-/* ── 6. TOP 10 Rows (Giant Outlined Numbers 1–10 + Optional Badge) ──── */
-@media (min-width: 1024px) {
-  /* Default: 2 TOP 10 rows rendered via inline vector SVG background-image directly
-     on each item (zero ::before, zero -webkit-text-stroke, zero paint-order, zero counter())
-     so iPadOS WKWebView & desktop render crisp identical Netflix numerals everywhere. */
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) :is(.UI-Carousel__innerContent, [data-nav-self-scroll]) {
-    gap: 0 !important;
-    column-gap: 0 !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(-n+9 of [data-ui='media-row-item']) {
-    flex: 0 0 calc(var(--nfx-poster-basis) + 4.75rem) !important;
-    width: calc(var(--nfx-poster-basis) + 4.75rem) !important;
-    max-width: none !important;
-    padding-inline-start: 4.75rem !important;
-    padding-inline-end: 0 !important;
-    margin-inline-end: 1rem !important;
-    position: relative;
-    background-repeat: no-repeat !important;
-    background-position: left 0 bottom 2.3rem !important;
-    background-size: auto 10.6rem !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(10 of [data-ui='media-row-item']) {
-    flex: 0 0 calc(var(--nfx-poster-basis) + 8rem) !important;
-    width: calc(var(--nfx-poster-basis) + 8rem) !important;
-    max-width: none !important;
-    padding-inline-start: 8rem !important;
-    padding-inline-end: 0 !important;
-    margin-inline-end: 0 !important;
-    position: relative;
-    background-repeat: no-repeat !important;
-    background-position: left -0.25rem bottom 2.3rem !important;
-    background-size: auto 10.2rem !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(n+11 of [data-ui='media-row-item']) {
-    flex: 0 0 0px !important;
-    width: 0 !important;
-    min-width: 0 !important;
-    max-width: 0 !important;
-    height: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border: 0 !important;
-    overflow: hidden !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(1 of [data-ui='media-row-item']) {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2090.3%20172'%3E%3Cpath%20fill='%23141414'%20fill-rule='evenodd'%20stroke='%236b6b6b'%20stroke-width='5'%20stroke-linejoin='round'%20d='M82.3%208L82.3%20161.4L45.9%20161.4L45.9%2060.9Q37%2068.7%2028.8%2073.6Q20.5%2078.4%208%2082.8L8%2048.4Q26.4%2041.5%2036.6%2031.9Q46.8%2022.2%2052.5%208Z'/%3E%3C/svg%3E") !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(2 of [data-ui='media-row-item']) {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20124.1%20172'%3E%3Cpath%20fill='%23141414'%20fill-rule='evenodd'%20stroke='%236b6b6b'%20stroke-width='5'%20stroke-linejoin='round'%20d='M116.1%20161.4L8%20161.4Q9.9%20142.8%2019.3%20126.4Q28.7%20110%2054.6%2087.6Q70.5%2074%2074.9%2066.9Q79.3%2059.8%2079.3%2053.4Q79.3%2046.5%2074.9%2041.6Q70.6%2036.7%2063.9%2036.7Q57%2036.7%2052.6%2041.8Q48.3%2046.8%2046.8%2059.6L10.7%2056.2Q12.8%2038.5%2018.5%2028.6Q24.1%2018.6%2034.4%2013.3Q44.7%208%2063%208Q82%208%2092.5%2013.1Q103.1%2018.1%20109.2%2028.6Q115.3%2039%20115.3%2051.9Q115.3%2065.7%20108.3%2078.2Q101.4%2090.8%2083%20105.9Q72.2%20114.6%2068.5%20118.1Q64.8%20121.6%2059.9%20127.3L116.1%20127.3Z'/%3E%3C/svg%3E") !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(3 of [data-ui='media-row-item']) {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20123.2%20172'%3E%3Cpath%20fill='%23141414'%20fill-rule='evenodd'%20stroke='%236b6b6b'%20stroke-width='5'%20stroke-linejoin='round'%20d='M44%2054.2L9.9%2047.1Q14.2%2028.2%2026.3%2018.1Q38.4%208%2060.5%208Q85.9%208%2097.2%2019Q108.5%2030%20108.5%2046.7Q108.5%2056.5%20103.9%2064.4Q99.3%2072.3%2090%2078.3Q97.6%2080.4%20101.5%2083.3Q108%2088%20111.6%2095.5Q115.2%20103.1%20115.2%20113.6Q115.2%20126.7%20109.2%20138.8Q103.3%20150.9%2092.2%20157.4Q81%20164%2062.9%20164Q45.2%20164%2035%20159.2Q24.7%20154.3%2018.1%20145Q11.5%20135.7%208%20121.6L44%20116Q46.1%20128.7%2050.6%20133.6Q55.1%20138.5%2062%20138.5Q69.2%20138.5%2074.1%20132.3Q78.9%20126.1%2078.9%20115.8Q78.9%20105.3%2074.2%2099.5Q69.6%2093.8%2061.6%2093.8Q57.4%2093.8%2049.9%2096.3L51.8%2066.3Q54.8%2066.9%2056.5%2066.9Q63.6%2066.9%2068.3%2061.7Q73%2056.4%2073%2049.2Q73%2042.3%2069.5%2038.1Q66%2034%2059.8%2034Q53.4%2034%2049.4%2038.5Q45.4%2043%2044%2054.2Z'/%3E%3C/svg%3E") !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(4 of [data-ui='media-row-item']) {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20129.4%20172'%3E%3Cpath%20fill='%23141414'%20fill-rule='evenodd'%20stroke='%236b6b6b'%20stroke-width='5'%20stroke-linejoin='round'%20d='M73.7%20133.2L8%20133.2L8%2098.8L73.7%208L105.1%208L105.1%20100.7L121.4%20100.7L121.4%20133.2L105.1%20133.2L105.1%20161.4L73.7%20161.4ZM73.7%20100.7L73.7%2053.3L39%20100.7Z'/%3E%3C/svg%3E") !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(5 of [data-ui='media-row-item']) {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20123.9%20172'%3E%3Cpath%20fill='%23141414'%20fill-rule='evenodd'%20stroke='%236b6b6b'%20stroke-width='5'%20stroke-linejoin='round'%20d='M24.1%2010.6L109.7%2010.6L109.7%2044L51.7%2044L48.6%2066.7Q54.6%2063.4%2060.5%2061.8Q66.4%2060.1%2072.2%2060.1Q91.6%2060.1%20103.8%2073.8Q115.9%2087.4%20115.9%20108.2Q115.9%20122.8%20109.7%20136.3Q103.4%20149.8%2092%20156.9Q80.5%20164%2062.6%20164Q49.8%20164%2040.6%20161.2Q31.5%20158.3%2025.1%20152.7Q18.6%20147.1%2014.7%20140Q10.7%20132.9%208%20122.3L44.5%20117.7Q45.8%20127.9%2050.6%20133.2Q55.5%20138.5%2062.2%20138.5Q69.8%20138.5%2074.7%20131.8Q79.6%20125.2%2079.6%20112Q79.6%2098.6%2074.7%2092.3Q69.7%2086%2061.5%2086Q56.2%2086%2051.4%2089Q47.7%2091.1%2043.4%2096.8L12.7%2091.7Z'/%3E%3C/svg%3E") !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(6 of [data-ui='media-row-item']) {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20122.9%20172'%3E%3Cpath%20fill='%23141414'%20fill-rule='evenodd'%20stroke='%236b6b6b'%20stroke-width='5'%20stroke-linejoin='round'%20d='M112.2%2044.5L76.3%2049.7Q74.9%2040.9%2071.6%2037.3Q68.3%2033.7%2063.4%2033.7Q54.6%2033.7%2049.8%2044Q46.2%2051.4%2044.5%2075.7Q51%2068.1%2057.8%2064.4Q64.6%2060.8%2073.6%2060.8Q90.9%2060.8%20102.9%2075.2Q114.9%2089.6%20114.9%20111.7Q114.9%20126.6%20108.8%20138.9Q102.8%20151.3%2092%20157.7Q81.3%20164%2065.1%20164Q45.6%20164%2033.9%20156.3Q22.1%20148.6%2015.1%20131.7Q8%20114.7%208%2086.8Q8%2046%2022.8%2027Q37.6%208%2063.8%208Q79.2%208%2088.2%2012.2Q97.2%2016.3%20103.2%2024.4Q109.1%2032.4%20112.2%2044.5ZM45.8%20111.7Q45.8%20124%2051.1%20130.9Q56.4%20137.9%2064.1%20137.9Q71.2%20137.9%2076%20131.6Q80.7%20125.3%2080.7%20112.9Q80.7%20100.1%2075.8%2093.4Q70.8%2086.7%2063.5%2086.7Q56%2086.7%2050.9%2093.2Q45.8%2099.7%2045.8%20111.7Z'/%3E%3C/svg%3E") !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(7 of [data-ui='media-row-item']) {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20121.2%20172'%3E%3Cpath%20fill='%23141414'%20fill-rule='evenodd'%20stroke='%236b6b6b'%20stroke-width='5'%20stroke-linejoin='round'%20d='M8%2010.6L113.2%2010.6L113.2%2038.9Q99.5%2053.3%2090.3%2070.1Q79.2%2090.4%2072.7%20115.4Q67.6%20134.9%2065.8%20161.4L29.9%20161.4Q34.1%20124.5%2043.2%2099.5Q52.3%2074.5%2072.1%2046L8%2046Z'/%3E%3C/svg%3E") !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(8 of [data-ui='media-row-item']) {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20122%20172'%3E%3Cpath%20fill='%23141414'%20fill-rule='evenodd'%20stroke='%236b6b6b'%20stroke-width='5'%20stroke-linejoin='round'%20d='M29.7%2080.3Q21.2%2075.1%2017.3%2068.6Q12%2059.8%2012%2048.2Q12%2029.3%2027.3%2017.3Q39.2%208%2058.9%208Q84.9%208%2097.3%2019.6Q109.8%2031.1%20109.8%2048.5Q109.8%2058.7%20104.8%2067.6Q101.1%2074.2%2093.1%2080.3Q103.7%2086.2%20108.8%2095.9Q114%20105.6%20114%20117.3Q114%20128.6%20109.5%20138.4Q105.1%20148.3%2098.6%20153.7Q92.1%20159%2082.4%20161.5Q72.7%20164%2061.7%20164Q41.1%20164%2030.2%20158.3Q19.3%20152.7%2013.7%20141.7Q8%20130.7%208%20117.1Q8%20103.8%2013.3%2094.6Q18.6%2085.4%2029.7%2080.3ZM45.9%2050.7Q45.9%2058.5%2050.1%2063.3Q54.3%2068.1%2061.3%2068.1Q67.5%2068.1%2071.5%2063.3Q75.4%2058.6%2075.4%2051.1Q75.4%2043.3%2071.2%2038.4Q67.1%2033.5%2060.7%2033.5Q54.1%2033.5%2050%2038.3Q45.9%2043.1%2045.9%2050.7ZM43.9%20115.6Q43.9%20125.6%2049.1%20131.9Q54.4%20138.3%2061.1%20138.3Q67.6%20138.3%2072.7%20131.9Q77.8%20125.4%2077.8%20115.5Q77.8%20105.6%2072.7%2099.2Q67.5%2092.8%2060.7%2092.8Q53.9%2092.8%2048.9%2098.9Q43.9%20105.1%2043.9%20115.6Z'/%3E%3C/svg%3E") !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(9 of [data-ui='media-row-item']) {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20122.9%20172'%3E%3Cpath%20fill='%23141414'%20fill-rule='evenodd'%20stroke='%236b6b6b'%20stroke-width='5'%20stroke-linejoin='round'%20d='M10.7%20127.6L46.6%20122.3Q48%20131.1%2051.4%20134.7Q54.7%20138.3%2059.6%20138.3Q68.3%20138.3%2073.1%20128.1Q76.7%20120.6%2078.4%2096.3Q72%20104%2065.2%20107.6Q58.4%20111.2%2049.4%20111.2Q32%20111.2%2020%2096.8Q8%2082.4%208%2060.4Q8%2045.4%2014.1%2033Q20.2%2020.7%2030.9%2014.3Q41.6%208%2057.8%208Q77.3%208%2089%2015.8Q100.8%2023.5%20107.8%2040.5Q114.9%2057.4%20114.9%2085.2Q114.9%20126%20100.1%20145Q85.3%20164%2059.2%20164Q43.7%20164%2034.8%20159.8Q25.8%20155.7%2019.9%20147.6Q13.9%20139.6%2010.7%20127.6ZM77.1%2060.3Q77.1%2048%2071.8%2041Q66.5%2034.1%2058.9%2034.1Q51.7%2034.1%2047%2040.4Q42.2%2046.7%2042.2%2059.2Q42.2%2071.9%2047.2%2078.6Q52.1%2085.3%2059.4%2085.3Q67%2085.3%2072%2078.8Q77.1%2072.3%2077.1%2060.3Z'/%3E%3C/svg%3E") !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(10 of [data-ui='media-row-item']) {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20198.4%20172'%3E%3Cpath%20fill='%23141414'%20fill-rule='evenodd'%20stroke='%236b6b6b'%20stroke-width='5'%20stroke-linejoin='round'%20d='M82.3%208L82.3%20161.4L45.9%20161.4L45.9%2060.9Q37%2068.7%2028.8%2073.6Q20.5%2078.4%208%2082.8L8%2048.4Q26.4%2041.5%2036.6%2031.9Q46.8%2022.2%2052.5%208ZM84.3%2085.4Q84.3%2042.4%2097.7%2025.2Q111%208%20138.2%208Q151.3%208%20159.7%2011.8Q168.1%2015.5%20173.4%2021.6Q178.8%2027.6%20181.9%2034.2Q184.9%2040.8%20186.7%2049.7Q190.4%2066.6%20190.4%2084.9Q190.4%20125.9%20178.4%20144.9Q166.5%20164%20137.3%20164Q120.9%20164%20110.8%20157.9Q100.7%20151.9%2094.2%20140.1Q89.6%20131.8%2086.9%20117.4Q84.3%20102.9%2084.3%2085.4ZM120.1%2085.5Q120.1%20114.3%20124.5%20124.8Q128.9%20135.4%20137.2%20135.4Q142.7%20135.4%20146.7%20130.9Q150.7%20126.4%20152.6%20116.8Q154.5%20107.1%20154.5%2086.6Q154.5%2056.6%20150.2%2046.2Q145.8%2035.9%20137%2035.9Q128.1%2035.9%20124.1%2046.5Q120.1%2057%20120.1%2085.5Z'/%3E%3C/svg%3E") !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(-n+10 of [data-ui='media-row-item']) > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Optional red "TOP 10" corner ribbon badge (items 1–10 only; driven by --nfx-badge-display so ::after stays outside @container style()) */
-  html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(-n+10 of [data-ui='media-row-item']) [data-ui='poster-card-image']::after {
-    content: 'TOP\A 10';
-    display: var(--nfx-badge-display, none);
-    white-space: pre;
-    position: absolute;
-    top: 0;
-    right: 0.45rem;
-    z-index: 2;
-    padding: 0.28em 0.32em 0.24em;
-    background: var(--nfx-red);
-    color: #ffffff;
-    font-size: clamp(0.55rem, 0.65vw, 0.75rem);
-    font-weight: 800;
-    line-height: 1;
-    text-align: center;
-    letter-spacing: 0.02em;
-    border-radius: 0 0 3px 3px;
-    pointer-events: none;
-  }
-
-  @container style(--nfx-top10-badge: 1) {
-    html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(-n+10 of [data-ui='media-row-item']) [data-ui='poster-card-image'] {
-      --nfx-badge-display: block;
-    }
-  }
-
-  /* Single Top 10 Row (--nfx-top10-rows: 1): revert 2nd catalog row via real elements only */
-  @container style(--nfx-top10-rows: 1) {
-    html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(2 of [data-row^='view:']) :is(.UI-Carousel__innerContent, [data-nav-self-scroll]) {
-      gap: revert !important;
-      column-gap: revert !important;
-    }
-
-    html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(n of [data-ui='media-row-item']) {
-      --nfx-badge-display: none;
-      background-image: none !important;
-      flex: 0 0 var(--nfx-poster-basis) !important;
-      width: auto !important;
-      min-width: revert !important;
-      max-width: revert !important;
-      height: auto !important;
-      padding: revert !important;
-      margin: revert !important;
-      border: revert !important;
-      overflow: visible !important;
-      visibility: visible !important;
-      pointer-events: auto !important;
-    }
-
-    html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(-n+10 of [data-ui='media-row-item']) [data-ui='poster-card-image'] {
-      --nfx-badge-display: none;
-    }
-  }
-
-  /* Disable Top 10 Rows (--nfx-top10-rows: 0): revert first 2 catalog rows via real elements only */
-  @container style(--nfx-top10-rows: 0) {
-    html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) :is(.UI-Carousel__innerContent, [data-nav-self-scroll]) {
-      gap: revert !important;
-      column-gap: revert !important;
-    }
-
-    html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(n of [data-ui='media-row-item']) {
-      --nfx-badge-display: none;
-      background-image: none !important;
-      flex: 0 0 var(--nfx-poster-basis) !important;
-      width: auto !important;
-      min-width: revert !important;
-      max-width: revert !important;
-      height: auto !important;
-      padding: revert !important;
-      margin: revert !important;
-      border: revert !important;
-      overflow: visible !important;
-      visibility: visible !important;
-      pointer-events: auto !important;
-    }
-
-    html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :nth-child(-n+2 of [data-row^='view:']) [data-ui='media-row-item']:nth-child(-n+10 of [data-ui='media-row-item']) [data-ui='poster-card-image'] {
-      --nfx-badge-display: none;
-    }
-  }
-}
-
-/* ── 7. Title Detail — Centered Pop-up Modal (Figma: House of Ninjas) ─ */
+/* ── 6. Title Detail — Centered Pop-up Modal (Figma: House of Ninjas) ─ */
 @media (min-width: 1024px) {
   @container style(--nfx-modal: 1) {
     /* Blurred & dimmed background page retaining its saved scroll offset */
@@ -1485,7 +1297,6 @@ html:not([data-tv]) ::-webkit-scrollbar {
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page][inert][data-back-to]:not([data-page='item']),
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']):has([data-page='item'][data-back-to]) [data-page='home'][inert] {
       --nfx-by: 0px;
-      --nfx-by: calc(1px * attr(data-back-y type(<number>), 0));
       --nfx-mx: max(0px, calc((100vw - var(--nfx-modal-w)) / 2));
       --nfx-my1: calc(var(--nfx-modal-top) + var(--nfx-by));
       --nfx-my2: calc(var(--nfx-modal-top) + var(--nfx-by) + var(--nfx-modal-w) * 9 / 16);
@@ -1507,6 +1318,15 @@ html:not([data-tv]) ::-webkit-scrollbar {
         var(--nfx-mx) var(--nfx-my2),
         var(--nfx-mx) var(--nfx-my1)
       ) !important;
+    }
+
+    @supports (top: calc(1px * attr(x type(<number>), 0))) {
+      html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])) [data-page][inert][data-back-to]:not([data-page='item']),
+      html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])):has([data-page='item'][data-back-to]) [data-page='home'][inert],
+      html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page][inert][data-back-to]:not([data-page='item']),
+      html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']):has([data-page='item'][data-back-to]) [data-page='home'][inert] {
+        --nfx-by: calc(1px * attr(data-back-y type(<number>), 0));
+      }
     }
 
     /* Hide top bar cleanly behind modal while keeping invisible click-outside strips active */
@@ -1785,7 +1605,36 @@ html:not([data-tv]) ::-webkit-scrollbar {
   }
 }
 
-/* ── 8. PC Episodes List, Seasons, Cast & "More Like This" Grid ─────── */
+/* Zero-mask / zero-clip-path trailer passthrough for iPad touch (WKWebView + AetherEngine) */
+@media (min-width: 1024px) and (pointer: coarse) {
+  @container style(--nfx-modal: 1) {
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])) [data-page][inert][data-back-to]:not([data-page='item']),
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])):has([data-page='item'][data-back-to]) [data-page='home'][inert],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page][inert][data-back-to]:not([data-page='item']),
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']):has([data-page='item'][data-back-to]) [data-page='home'][inert] {
+      visibility: hidden !important;
+      opacity: 0 !important;
+      -webkit-clip-path: none !important;
+      clip-path: none !important;
+    }
+
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:has([data-page='item']:not([inert])) [data-ui='page-background'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-ui='page-background'] {
+      background: transparent !important;
+      -webkit-clip-path: none !important;
+      clip-path: none !important;
+    }
+
+    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole] [data-page='item']:not([inert]) [data-ui='item-page'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-page'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-page'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-page'] {
+      box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 0 0 100vmax rgb(12 12 12 / 0.92), 0 36px 88px -18px rgb(0 0 0 / 0.95) !important;
+    }
+  }
+}
+
+/* ── 7. PC Episodes List, Seasons, Cast & "More Like This" Grid ─────── */
 @media (min-width: 1024px) {
   /* Compact pill-style season picker */
   html:not([data-tv]) [data-ui='item-page'] [data-row='seasons'] [data-ui='media-row-item'] {
@@ -2001,7 +1850,7 @@ html:not([data-tv]) ::-webkit-scrollbar {
   }
 }
 
-/* ── 9. PC Search Results Grid ──────────────────────────────────────── */
+/* ── 8. PC Search Results Grid ──────────────────────────────────────── */
 @media (min-width: 1024px) {
   html:not([data-tv]) div.max-w-xl:has([data-ui='search-input']),
   html:not([data-tv]) [data-ui='search-suggestions'],
