@@ -55,6 +55,12 @@
      1 = ultra-ľahký TV profil (žiadne prechody ani žiara) */
   --nfx-tv-lite: 0;
 
+  /* Nahradiť názov servera v profilovom menu hornej lišty textom „Zmeniť užívateľa“:
+     1 = zapnuté (vhodné pri viac ako 1 užívateľovi / profile)
+     0 = vypnuté (ponechá pôvodný názov servera, napr. NAS) */
+  --nfx-switch-user-label: 1;
+  --nfx-switch-user-text: 'Zmeniť užívateľa';
+
   /* ── Netflix Color Palette (Figma: Netflix Design System 2024) ──────── */
   --nfx-red: #e50914;
   --nfx-red-hover: #f40612;
@@ -2314,6 +2320,7 @@ html[data-tv] [data-ui='tv-rail'],
 html[data-tv] [data-ui='tv-rail'] > [data-surface],
 html[data-tv] [data-ui='hero-action'][data-name='info'],
 html[data-tv] [data-ui='skip-segment'],
+html[data-tv] [data-ui='skip-segment'] :is(button, a, [role='button']),
 html[data-tv] [data-ui='grow-menu-surface'],
 html[data-tv] [data-ui='player-menu'],
 html[data-tv] [data-ui='dialog'],
@@ -2814,6 +2821,7 @@ html.playing [data-ui='top-tabs'] {
 [data-ui='player-middle-button'] {
   background: transparent;
   border: none;
+  border-radius: 9999px !important;
   box-shadow: none;
   color: #ffffff !important;
   transition: transform 150ms var(--nfx-ease), opacity 150ms ease;
@@ -2822,6 +2830,7 @@ html.playing [data-ui='top-tabs'] {
 [data-ui='player-button']:is(:hover, :focus-visible),
 [data-ui='player-middle-button']:is(:hover, :focus-visible) {
   background: transparent;
+  box-shadow: none !important;
   color: #ffffff !important;
   transform: scale(1.14);
 }
@@ -2829,6 +2838,10 @@ html.playing [data-ui='top-tabs'] {
 [data-ui='player-button'] svg {
   color: #ffffff;
   filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.85));
+}
+
+[data-page='player'] :is(button, a, [role='button']):focus-visible {
+  box-shadow: none !important;
 }
 
 [data-ui='player-time'] {
@@ -2841,6 +2854,11 @@ html.playing [data-ui='top-tabs'] {
 /* Netflix Red Seek Bar */
 [data-ui='seek-bar'] {
   cursor: pointer;
+}
+
+[data-ui='seek-bar']:focus-visible {
+  border-radius: 9999px;
+  box-shadow: none !important;
 }
 
 [data-ui='seek-bar-track'] {
@@ -2915,20 +2933,57 @@ html.playing [data-ui='top-tabs'] {
   border-radius: 9999px;
 }
 
-/* Skip Intro / Credits (Netflix Crisp Rectangle) */
-[data-ui='skip-segment'] {
-  background-color: rgb(20 20 20 / 0.84);
-  border: 2px solid rgb(255 255 255 / 0.78);
-  border-radius: 4px;
-  color: #ffffff;
-  font-weight: 700;
+/* Skip Intro / Recap / Credits (Netflix Crisp Rectangle)
+   [data-ui='skip-segment'] may wrap an inner native pill <button> or be the
+   button itself. Keep any outer wrapper unstyled so only the actual button
+   renders the 4px Netflix box and matching focus outline. */
+[data-ui='skip-segment']:has(button, a, [role='button']) {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-ui='skip-segment']:not(:has(button, a, [role='button'])),
+[data-ui='skip-segment'] :is(button, a, [role='button']) {
+  background-color: rgb(20 20 20 / 0.84) !important;
+  border: 2px solid rgb(255 255 255 / 0.78) !important;
+  border-radius: var(--nfx-btn-radius) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  overflow: hidden;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-[data-ui='skip-segment']:is(:hover, :focus-visible) {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: #000000;
+[data-ui='skip-segment']:not(:has(button, a, [role='button'])) > :not(svg),
+[data-ui='skip-segment'] :is(button, a, [role='button']) > .rounded-full {
+  background: transparent !important;
+  border: none !important;
+  border-radius: inherit !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+
+[data-ui='skip-segment'] svg {
+  color: inherit !important;
+}
+
+[data-ui='skip-segment']:not(:has(button, a, [role='button'])):is(:hover, :focus-visible),
+[data-ui='skip-segment'] :is(button, a, [role='button']):is(:hover, :focus-visible) {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+[data-ui='skip-segment']:not(:has(button, a, [role='button'])):focus-visible,
+[data-ui='skip-segment'] :is(button, a, [role='button']):focus-visible {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 2px !important;
 }
 
 /* Player Menus, Episodes & Chapters */
@@ -2949,6 +3004,7 @@ html.playing [data-ui='top-tabs'] {
 [data-ui='player-menu-item']:is(:hover, :focus-visible) {
   background-color: rgb(255 255 255 / 0.1);
   color: #ffffff;
+  box-shadow: none !important;
 }
 
 [data-ui='player-menu-item'][data-selected] {
@@ -2965,6 +3021,12 @@ html.playing [data-ui='top-tabs'] {
 :is([data-ui='player-episode'], [data-ui='player-chapter']):is(:hover, :focus-visible) {
   border-color: rgb(255 255 255 / 0.7);
   background-color: rgb(255 255 255 / 0.06);
+}
+
+:is([data-ui='player-episode'], [data-ui='player-chapter']):focus-visible {
+  border-color: #ffffff !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 :is([data-ui='player-episode'], [data-ui='player-chapter'])[data-current] {
@@ -3017,25 +3079,52 @@ html:is([lang^='sk'], [lang^='cs']) [data-ui='pause-screen'] > div:last-child::b
   box-shadow: 0 20px 46px rgb(0 0 0 / 0.92);
 }
 
-[data-ui='next-episode-action'][data-name='play'],
-[data-ui='still-watching-action'][data-name='continue'] {
-  background-color: #ffffff;
-  color: #000000;
-  border-radius: var(--nfx-btn-radius);
-  font-weight: 700;
+:is([data-ui='next-episode-action'], [data-ui='still-watching-action']):has(button, a, [role='button']) {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
-[data-ui='next-episode-action'][data-name='play']:is(:hover, :focus-visible),
-[data-ui='still-watching-action'][data-name='continue']:is(:hover, :focus-visible) {
-  background-color: rgb(255 255 255 / 0.78);
+[data-ui='next-episode-action'][data-name='play']:not(:has(button, a, [role='button'])),
+[data-ui='next-episode-action'][data-name='play'] :is(button, a, [role='button']),
+[data-ui='still-watching-action'][data-name='continue']:not(:has(button, a, [role='button'])),
+[data-ui='still-watching-action'][data-name='continue'] :is(button, a, [role='button']) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: none !important;
+  border-radius: var(--nfx-btn-radius) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
 }
 
-[data-ui='next-episode-action'][data-name='hide'],
-[data-ui='still-watching-action'][data-name='back'] {
-  background-color: rgb(109 109 110 / 0.55);
-  color: #ffffff;
-  border-radius: var(--nfx-btn-radius);
-  font-weight: 600;
+[data-ui='next-episode-action'][data-name='play']:not(:has(button, a, [role='button'])):is(:hover, :focus-visible),
+[data-ui='next-episode-action'][data-name='play'] :is(button, a, [role='button']):is(:hover, :focus-visible),
+[data-ui='still-watching-action'][data-name='continue']:not(:has(button, a, [role='button'])):is(:hover, :focus-visible),
+[data-ui='still-watching-action'][data-name='continue'] :is(button, a, [role='button']):is(:hover, :focus-visible) {
+  background-color: rgb(255 255 255 / 0.78) !important;
+  box-shadow: none !important;
+}
+
+[data-ui='next-episode-action'][data-name='hide']:not(:has(button, a, [role='button'])),
+[data-ui='next-episode-action'][data-name='hide'] :is(button, a, [role='button']),
+[data-ui='still-watching-action'][data-name='back']:not(:has(button, a, [role='button'])),
+[data-ui='still-watching-action'][data-name='back'] :is(button, a, [role='button']) {
+  background-color: rgb(109 109 110 / 0.55) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--nfx-btn-radius) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+[data-ui='next-episode-action'][data-name='hide']:not(:has(button, a, [role='button'])):is(:hover, :focus-visible),
+[data-ui='next-episode-action'][data-name='hide'] :is(button, a, [role='button']):is(:hover, :focus-visible),
+[data-ui='still-watching-action'][data-name='back']:not(:has(button, a, [role='button'])):is(:hover, :focus-visible),
+[data-ui='still-watching-action'][data-name='back'] :is(button, a, [role='button']):is(:hover, :focus-visible) {
+  background-color: rgb(109 109 110 / 0.78) !important;
+  box-shadow: none !important;
 }
 
 [data-ui='next-episode-countdown'] > div {
@@ -3324,10 +3413,20 @@ html[data-tv] [data-page='player'] [data-ui='dialog'] {
   backdrop-filter: none !important;
 }
 
-html[data-tv] [data-ui='skip-segment'] {
+html[data-tv] [data-ui='skip-segment']:not(:has(button, a, [role='button'])),
+html[data-tv] [data-ui='skip-segment'] :is(button, a, [role='button']) {
   background-color: var(--nfx-surface) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+}
+
+html[data-tv] [data-ui='skip-segment']:not(:has(button, a, [role='button'])):focus-visible,
+html[data-tv] [data-ui='skip-segment'] :is(button, a, [role='button']):focus-visible {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #000000 !important;
+  outline: 3px solid #ffffff !important;
+  outline-offset: 3px !important;
 }
 
 /* Subtitles rendered by DOM on Samsung Tizen & LG webOS Smart TVs */
@@ -3566,6 +3665,36 @@ img[data-ui='version-badge'] {
 
 [data-ui='top-menu-page'] svg {
   color: var(--nfx-text-muted);
+}
+
+/* Replace server name under username in top profile dropdown (--nfx-switch-user-label: 1) */
+@container style(--nfx-switch-user-label: 1) {
+  [data-ui='top-menu-profile']:not(:has(> :not(svg):first-child > :nth-child(2))) > :nth-child(2):not(svg),
+  [data-ui='top-menu-profile'] > :not(svg):first-child:has(> :nth-child(2)) > :nth-child(2):not(svg) {
+    font-size: 0 !important;
+    line-height: 0 !important;
+  }
+
+  [data-ui='top-menu-profile']:not(:has(> :not(svg):first-child > :nth-child(2))) > :nth-child(2):not(svg) > *,
+  [data-ui='top-menu-profile'] > :not(svg):first-child:has(> :nth-child(2)) > :nth-child(2):not(svg) > * {
+    display: none !important;
+  }
+
+  [data-ui='top-menu-profile']:not(:has(> :not(svg):first-child > :nth-child(2))) > :nth-child(2):not(svg)::after,
+  [data-ui='top-menu-profile'] > :not(svg):first-child:has(> :nth-child(2)) > :nth-child(2):not(svg)::after {
+    content: var(--nfx-switch-user-text, 'Zmeniť užívateľa');
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--nfx-text-muted);
+    transition: color 150ms ease;
+  }
+
+  [data-ui='top-menu-profile']:is(:hover, :focus-visible):not(:has(> :not(svg):first-child > :nth-child(2))) > :nth-child(2):not(svg)::after,
+  [data-ui='top-menu-profile']:is(:hover, :focus-visible) > :not(svg):first-child:has(> :nth-child(2)) > :nth-child(2):not(svg)::after {
+    color: #ffffff;
+  }
 }
 
 /* ── 4. Search Input, Forms, Toasts & Mini Player ───────────────────── */
