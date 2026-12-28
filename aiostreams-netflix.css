@@ -56,8 +56,9 @@
      0 = celoobrazovkový backdrop za textom (s opraveným safe-area a čitateľnosťou) */
   --nfx-mobile-detail-box: 1;
 
-  /* Logo vľavo v mobilnej hornej lište (Netflix červené „N“ — dá sa nahradiť vlastným url('...')) */
-  --nfx-mobile-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 44'%3E%3Cpath fill='%23b1060f' d='M0 0h7.8v42.8C5.2 43 2.6 43.4 0 44V0z'/%3E%3Cpath fill='%23b1060f' d='M16.2 0H24v44c-2.6-.6-5.2-1-7.8-1.2V0z'/%3E%3Cpath fill='%23e50914' d='M0 0h7.8L24 44c-2.6-.6-5.2-1-7.8-1.2L0 0z'/%3E%3C/svg%3E");
+  /* Logo servera vľavo v mobilnej hornej lište (predvolene vypnuté; vlož URL svojho loga
+     z AIOStreams, napr. url('https://tvoj-server.sk/.../logo.png')) */
+  --nfx-mobile-logo: none;
 
   /* ── Netflix Color Palette (Figma: Netflix Design System 2024) ──────── */
   --nfx-red: #e50914;
@@ -1429,15 +1430,15 @@ html:not([data-tv]) ::-webkit-scrollbar {
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-page'],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-page'],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-page'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-page'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-page'] {
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-page'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-page'] {
       background: linear-gradient(
         to bottom,
-        rgb(0 0 0 / 0.48) 0,
+        rgb(0 0 0 / 0.42) 0,
         transparent calc(var(--nfx-modal-w) * 0.1),
-        transparent calc(var(--nfx-modal-w) * 0.28),
-        rgb(24 24 24 / 0.64) calc(var(--nfx-modal-w) * 0.44),
-        var(--nfx-surface) calc(var(--nfx-modal-w) * 0.545)
+        transparent calc(var(--nfx-modal-w) * 0.3),
+        rgb(24 24 24 / 0.72) calc(var(--nfx-modal-w) * 0.46),
+        var(--nfx-surface) calc(var(--nfx-modal-w) * 0.55)
       ) !important;
     }
 
@@ -1446,22 +1447,11 @@ html:not([data-tv]) ::-webkit-scrollbar {
       inset: 0 0 auto;
       height: 56.25cqw !important;
       border-radius: 0;
-      -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%) !important;
-      mask-image: linear-gradient(to bottom, #000 58%, transparent 100%) !important;
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%) !important;
+      mask-image: linear-gradient(to bottom, #000 72%, transparent 100%) !important;
       -webkit-mask-composite: source-over !important;
       mask-composite: add !important;
       transition: opacity 320ms ease;
-    }
-
-    /* Smoothly fade out static backdrop once a trailer is active so it never covers the video */
-    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='item-backdrop'] {
-      opacity: 0 !important;
-      pointer-events: none !important;
     }
 
     html:not([data-tv]):not(.playing)[data-nav='top'] [data-page='item']:not([inert]) [data-ui='item-page'] [data-ui='backdrop-frame'] {
@@ -1627,16 +1617,6 @@ html:not([data-tv]) ::-webkit-scrollbar {
       mask-image: linear-gradient(to bottom, #000 55%, transparent 100%) !important;
       transition: opacity 320ms ease;
     }
-
-    html:not([data-tv]):not(.playing)[data-nav='top'][data-video-hole]:not(:has([data-ui='mini-player'])) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-backdrop'] {
-      opacity: 0 !important;
-      pointer-events: none !important;
-    }
   }
 }
 
@@ -1675,8 +1655,8 @@ html:not([data-tv]) ::-webkit-scrollbar {
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-page'],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-page'],
     html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-page'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-page'],
-    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-page'] {
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-page'],
+    html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert]) [data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-page'] {
       box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 0 0 100vmax rgb(12 12 12 / 0.92), 0 36px 88px -18px rgb(0 0 0 / 0.95) !important;
     }
   }
@@ -2220,21 +2200,23 @@ html:not([data-tv]) ::-webkit-scrollbar {
 /* ── 3. Phone Title Detail (< 640px) — Figma Details Screen ─────────── */
 @media (max-width: 639.98px) {
   /* Shared phone detail improvements (both modes) */
+  html:not([data-tv]) [data-page='item'],
+  html:not([data-tv]) [data-ui='item-page'] {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+
+  html:not([data-tv]) [data-ui='item-page'] > [data-ui='item-body'] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
   html:not([data-tv]) [data-ui='item-page'] [data-ui='item-backdrop'] {
     left: 0 !important;
     width: 100% !important;
     transition: opacity 320ms ease;
-  }
-
-  /* Smoothly fade out static backdrop when a trailer is playing */
-  html:not([data-tv]):not(.playing)[data-video-hole]:not(:has([data-ui='mini-player'])) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-  html:not([data-tv]):not(.playing):has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-  html:not([data-tv]):not(.playing):has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-  html:not([data-tv]):not(.playing):has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-  html:not([data-tv]):not(.playing):has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-  html:not([data-tv]):not(.playing):has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-backdrop'] {
-    opacity: 0 !important;
-    pointer-events: none !important;
   }
 
   /* Compact pill for trailer full-screen controls button */
@@ -2295,6 +2277,8 @@ html:not([data-tv]) ::-webkit-scrollbar {
   /* Full-width stacked primary Play & secondary Trailer buttons */
   html:not([data-tv]) [data-ui='item-page'] [data-ui='item-actions'] {
     width: 100%;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
     flex-direction: column;
     align-items: stretch;
     gap: 0.5rem;
@@ -2324,6 +2308,8 @@ html:not([data-tv]) ::-webkit-scrollbar {
   /* Quick action icon buttons evenly distributed & styled as dark circular discs */
   html:not([data-tv]) [data-ui='item-quick-actions'] {
     width: 100%;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
     justify-content: space-around;
   }
 
@@ -2359,6 +2345,7 @@ html:not([data-tv]) ::-webkit-scrollbar {
       left: 0 !important;
       right: 0 !important;
       bottom: auto !important;
+      z-index: 1;
       width: 100% !important;
       height: 56.25vw !important;
       max-height: 56.25vw !important;
@@ -2411,7 +2398,7 @@ html:not([data-tv]) ::-webkit-scrollbar {
       z-index: 5 !important;
     }
 
-    html:not([data-tv]) [data-ui='item-page']:not([data-type='BoxSet']) > [data-ui='item-body'] {
+    html:not([data-tv]) [data-ui='item-page'] > [data-ui='item-body'] {
       position: relative;
       z-index: 4;
       margin-top: calc(var(--nfx-m-top-offset) + 56.25vw) !important;
@@ -2419,7 +2406,7 @@ html:not([data-tv]) ::-webkit-scrollbar {
       background: var(--nfx-bg) !important;
     }
 
-    html:not([data-tv]) [data-ui='item-page']:not([data-type='BoxSet']) > [data-ui='item-body']::before {
+    html:not([data-tv]) [data-ui='item-page'] > [data-ui='item-body']::before {
       content: '';
       position: absolute;
       left: 0;
@@ -2430,10 +2417,21 @@ html:not([data-tv]) ::-webkit-scrollbar {
       pointer-events: none;
     }
 
-    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-header'] {
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-header'],
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-header'] > * {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
       align-items: flex-start !important;
       text-align: left !important;
       gap: 0.55rem !important;
+    }
+
+    html:not([data-tv]) [data-ui='item-page'] [data-ui='item-tagline'] {
+      margin-inline: 0 !important;
+      max-width: 100% !important;
+      text-align: left !important;
     }
 
     html:not([data-tv]) [data-ui='item-page'] [data-ui='item-logo'] {
@@ -2528,16 +2526,6 @@ html:not([data-tv]) ::-webkit-scrollbar {
     -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%) !important;
     mask-image: linear-gradient(to bottom, #000 58%, transparent 100%) !important;
     transition: opacity 320ms ease;
-  }
-
-  html:not([data-tv]):not(.playing)[data-video-hole]:not(:has([data-ui='mini-player'])) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-  html:not([data-tv]):not(.playing):has([data-page='item']:not([inert]) [data-ui='item-trailer-hint']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-  html:not([data-tv]):not(.playing):has([data-ui='item-trailer'] video) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-  html:not([data-tv]):not(.playing):has([data-ui='item-trailer'] iframe) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-  html:not([data-tv]):not(.playing):has([data-ui='trailer-preview-video']) [data-page='item']:not([inert]) [data-ui='item-backdrop'],
-  html:not([data-tv]):not(.playing):has([data-ui='trailer-preview-embed']) [data-page='item']:not([inert]) [data-ui='item-backdrop'] {
-    opacity: 0 !important;
-    pointer-events: none !important;
   }
 
   html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-trailer-hint'] {
