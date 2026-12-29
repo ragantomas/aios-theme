@@ -2597,7 +2597,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 
   to {
-    opacity: 0.14;
+    opacity: 0.32;
   }
 }
 
@@ -2610,8 +2610,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     background: transparent !important;
   }
 
-  /* Dynamic per-title ambient background wash (requires Background from artwork / Art wash)
-     Uses smooth transitionable background-color (--art-tint) + native cross-fading <canvas> wash */
+  /* Dynamic per-title ambient background wash (single smooth --art-tint layer, zero canvas flash) */
   html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash'] {
     display: block !important;
     position: fixed !important;
@@ -2620,49 +2619,41 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     overflow: hidden !important;
     pointer-events: none !important;
     background-color: var(--art-tint, #243b4a) !important;
-    background-image: none !important;
-    transition: background-color 750ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms var(--nfx-ease) !important;
-  }
-
-  html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash'] canvas {
-    display: block !important;
-    position: absolute !important;
-    inset: -12% !important;
-    width: 124% !important;
-    height: 124% !important;
-    object-fit: cover !important;
-    opacity: 0.78 !important;
-    filter: blur(44px) saturate(1.45) brightness(0.92) !important;
-    pointer-events: none !important;
-  }
-
-  html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash']::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg,
+    background-image: linear-gradient(180deg,
         rgb(0 0 0 / 0.14) 0%,
-        rgb(12 12 12 / 0.34) 44%,
-        rgb(20 20 20 / 0.86) 70%,
-        var(--nfx-bg) 86%);
-    pointer-events: none;
+        rgb(0 0 0 / 0.08) 45%,
+        rgb(0 0 0 / 0.24) 100%) !important;
+    filter: brightness(1.75) saturate(1.45) !important;
+    -webkit-mask-image: linear-gradient(180deg,
+        #000 0%,
+        #000 58%,
+        rgb(0 0 0 / 0.72) 78%,
+        rgb(0 0 0 / 0.28) 93%,
+        transparent 100%) !important;
+    mask-image: linear-gradient(180deg,
+        #000 0%,
+        #000 58%,
+        rgb(0 0 0 / 0.72) 78%,
+        rgb(0 0 0 / 0.28) 93%,
+        transparent 100%) !important;
+    transition: background-color 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms var(--nfx-ease) !important;
   }
 
   @supports (animation-timeline: scroll()) {
     html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash'] {
       animation: nfx-mobile-ambient-fade linear both;
       animation-timeline: scroll(root);
-      animation-range: 0 24rem;
+      animation-range: 0 36rem;
     }
   }
 
   /* Subtle slate ambient fallback when Background from artwork / Art wash is turned off */
   html:not([data-tv]):not(.playing):not([data-art-wash]) [data-page='home']:not([inert]):has([data-ui='hero']:not([data-follow])),
   html:not([data-tv]):not(.playing) body:not(:has([data-ui='art-wash'])) [data-page='home']:not([inert]):has([data-ui='hero']:not([data-follow])) {
-    background: linear-gradient(180deg, #1d2c36 0%, #161d22 38%, var(--nfx-bg) 70%) !important;
+    background: linear-gradient(180deg, #1d2c36 0%, #162129 58%, var(--nfx-bg) 92%) !important;
   }
 
-  /* Natural fade of home rows into solid #141414 even without scroll-timeline support */
+  /* Keep ambient color visible behind upper rows before fading naturally into #141414 */
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows'] {
     position: relative;
     z-index: 1;
@@ -2670,8 +2661,9 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     padding-top: 0.65rem;
     background: linear-gradient(180deg,
         transparent 0,
-        rgb(20 20 20 / 0.88) 3rem,
-        var(--nfx-bg) 6rem,
+        transparent 14rem,
+        rgb(20 20 20 / 0.72) 26rem,
+        var(--nfx-bg) 38rem,
         var(--nfx-bg) 100%);
   }
 
@@ -2695,11 +2687,6 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   /* Opt-out: disable mobile Home ambient wash (--nfx-mobile-ambient: 0) */
   @container style(--nfx-mobile-ambient: 0) {
     html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash'] {
-      display: none !important;
-    }
-
-    html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash'] canvas,
-    html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash']::after {
       display: none !important;
     }
 
