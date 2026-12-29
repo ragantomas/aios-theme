@@ -3529,33 +3529,160 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 }
 
-/* ── 4. Tablet Proportions (640px – 1023.98px & wide touch iPads) ────
-   Keeps the exact Netflix iOS mobile design while sizing the Hero card
-   and 16:9 detail header gracefully for larger tablet viewports (incl. iPad landscape >= 1024px). */
+/* ── 4. Tablet & iPadOS Layout (640px – 1023.98px & wide touch iPads) ─
+   Adapts the Netflix iOS design cleanly for larger tablet viewports
+   (including iPad 11th gen landscape 1180x820): clean Netflix top-tabs,
+   widescreen framed billboard Hero, horizontal Detail action row, and
+   2-column metadata while leaving Phone (< 640px), PC and TV untouched. */
 @media (min-width: 640px) and (max-width: 1023.98px), (min-width: 640px) and (pointer: coarse) {
   :root {
-    --nfx-m-detail-h: min(56.25vw, 46vh, 26rem);
+    --nfx-m-detail-h: min(50vw, 48vh, 26rem);
   }
 
-  /* Fallback nav styling when wide iPads (>= 1024px) render top-tabs or sidebar */
+  /* ── 4a. Clean Netflix iPad Top Bar ([data-ui='top-tabs']) & Sidebar ─ */
   html:not([data-tv]):not(.playing) body:has([data-ui='top-tabs']) {
     --nfx-m-top-offset: calc(env(safe-area-inset-top, 0px) + var(--nfx-header-h));
   }
 
   html:not([data-tv]):not(.playing) [data-ui='top-tabs'] {
-    background: rgb(16 16 16 / 0.88) !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 60 !important;
+    min-height: calc(env(safe-area-inset-top, 0px) + var(--nfx-header-h));
+    padding-top: env(safe-area-inset-top, 0px);
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    translate: none !important;
+    pointer-events: auto !important;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Frosted dark glass by default on non-Home pages & Detail */
+  html:not([data-tv]):not(.playing) body:not(:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow]))) [data-ui='top-tabs'],
+  html:not([data-tv]):not(.playing) body:not(:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow]))) [data-ui='top-tabs'][data-style] {
+    background-color: rgb(16 16 16 / 0.88) !important;
     border-bottom: 1px solid rgb(255 255 255 / 0.08) !important;
+    box-shadow: none !important;
     -webkit-backdrop-filter: blur(20px) saturate(1.4) !important;
     backdrop-filter: blur(20px) saturate(1.4) !important;
   }
 
-  html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='top-tabs'] {
+  /* Transparent top bar over active Home Hero ambient wash (animatable on scroll) */
+  html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='top-tabs'],
+  html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='top-tabs'][data-style] {
+    background-color: transparent;
+    background-image: none !important;
+    border-bottom: 1px solid transparent;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='top-tabs'],
+    html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='top-tabs'][data-style] {
+      animation: nfx-mobile-bar-solid linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 6rem;
+    }
+  }
+
+  html:not([data-tv]) [data-ui='top-tabs'] .grid {
+    width: 100%;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding-inline: var(--nfx-gutter);
+  }
+
+  /* Strip default pill surface chrome from AIOStreams top-tabs */
+  html:not([data-tv]) [data-ui='top-tabs'] > .glass-surface,
+  html:not([data-tv]) [data-ui='top-tabs'][data-style] > .glass-surface,
+  html:not([data-tv]) [data-ui='top-tabs-pages'],
+  html:not([data-tv]) [data-ui='top-tabs-end'],
+  html:not([data-tv]) [data-ui='top-tabs-actions'],
+  html:not([data-tv]) [data-ui='top-tabs-divider'] {
     background: transparent !important;
-    border-bottom: none !important;
+    border: none !important;
+    box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
 
+  html:not([data-tv]) [data-ui='top-tabs'] [data-ui='top-tabs-pages'] {
+    justify-self: start;
+    gap: 0.25rem;
+  }
+
+  /* Clean text-only Netflix links (no active pill, no leading icons) */
+  html:not([data-tv]) [data-ui='top-tabs-pages'] [data-ui='nav-item'] {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--nfx-text-soft) !important;
+    font-size: 0.94rem;
+    font-weight: 500;
+    height: 2.35rem;
+    padding-inline: 0.8rem;
+    transition: color 180ms ease;
+  }
+
+  html:not([data-tv]) [data-ui='top-tabs-pages'] [data-ui='nav-item']:hover,
+  html:not([data-tv]) [data-ui='top-tabs-pages'] [data-ui='nav-item']:focus-visible {
+    color: var(--nfx-text-muted) !important;
+  }
+
+  html:not([data-tv]) [data-ui='top-tabs-pages'] [data-ui='nav-item'][aria-current='page'] {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 0.02em currentColor;
+  }
+
+  html:not([data-tv]) [data-ui='top-tabs-pages'] [data-ui='nav-item']:not([data-name='search']):has(> span:last-child:not(.hidden)) > span:first-child {
+    display: none;
+  }
+
+  html:not([data-tv]) [data-ui='top-tabs-pages'] [data-ui='nav-item']:not([data-name='search']):has(> span:last-child:not(.hidden)) > span:last-child {
+    display: inline;
+  }
+
+  /* Move secondary pages into account dropdown for a clean top bar */
+  html:not([data-tv]) [data-ui='top-tabs-pages'] [data-ui='nav-item']:is([data-name='calendar'], [data-name='activity'], [data-name='playlists'], [data-name='party']) {
+    display: none !important;
+  }
+
+  html:not([data-tv]) [data-ui='top-menu-page']:is([data-name='calendar'], [data-name='activity'], [data-name='playlists'], [data-name='party']) {
+    display: flex !important;
+  }
+
+  /* Icon-only Search positioned on the right beside Settings & Avatar */
+  html:not([data-tv]) [data-ui='top-tabs']:not([data-style='pill']) [data-ui='top-tabs-pages'] [data-name='search'] {
+    position: absolute;
+    inset-inline-end: calc(var(--nfx-gutter) + var(--nfx-search-offset));
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  html:not([data-tv]) [data-ui='top-tabs']:not([data-style='pill']) [data-ui='top-tabs-pages'] [data-name='search'] > span:last-child {
+    display: none;
+  }
+
+  html:not([data-tv]) [data-ui='top-tabs']:not([data-style='pill']) [data-ui='top-tabs-end'] {
+    padding-inline-start: 3rem;
+  }
+
+  html:not([data-tv]) [data-ui='top-tabs']:not([data-style='pill']):not(:has([data-ui='top-tabs-pages'] [data-ui='nav-item']:not([data-shown]))) [data-ui='top-tabs-pages'] [data-name='search'] {
+    inset-inline-end: calc(var(--nfx-gutter) + var(--nfx-search-offset) - 1.5rem);
+  }
+
+  /* Non-Home / non-Item top clearance when top-tabs is present */
+  html:not([data-tv]):not(.playing) body:has([data-ui='top-tabs']) [data-page]:not([inert]):not([data-page='home']):not([data-page='item']):not([data-page='player']):not([data-page='sign-in']) {
+    padding-top: calc(var(--nfx-header-h) + 0.5rem) !important;
+  }
+
+  /* Clean sidebar fallback when tablet uses sidebar navigation */
   html:not([data-tv]):not(.playing) [data-ui='sidebar'] {
     background: var(--nfx-nav-mobile-bg) !important;
     border-inline-end: 1px solid rgb(255 255 255 / 0.08) !important;
@@ -3563,21 +3690,51 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     backdrop-filter: none !important;
   }
 
-  /* Centered framed Netflix iOS billboard card floating over dynamic ambient wash */
+  html:not([data-tv]) [data-ui='sidebar'] [data-ui='nav-item'][aria-current='page'] {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    background: rgb(255 255 255 / 0.1) !important;
+    box-shadow: inset 3px 0 0 var(--nfx-red);
+  }
+
+  /* ── 4b. Widescreen Framed Billboard Hero Card ────────────────────── */
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) {
-    width: min(32rem, calc(100% - 3rem)) !important;
-    max-width: 32rem !important;
+    width: auto !important;
+    max-width: none !important;
     height: clamp(24rem, 58vh, 36rem) !important;
-    margin: calc(var(--nfx-m-top-offset) + 0.5rem) auto 0.85rem !important;
-    border-radius: 16px !important;
+    margin: calc(var(--nfx-m-top-offset) + 0.5rem) var(--nfx-gutter) 1.15rem !important;
+    border-radius: 18px !important;
   }
 
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-content'] {
-    padding: 0 1.25rem 1.55rem !important;
+    padding: 0 2rem 1.75rem !important;
+    gap: 0.65rem;
   }
 
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-logo'] {
-    max-height: 6rem !important;
+    max-height: clamp(4.75rem, 11vh, 7.25rem) !important;
+    max-width: min(26rem, 65%) !important;
+  }
+
+  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-meta'] {
+    font-size: 0.9rem !important;
+    gap: 0.3rem 0.6rem;
+  }
+
+  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-actions'] {
+    max-width: 24rem !important;
+    margin-inline: auto !important;
+    gap: 0.75rem;
+  }
+
+  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-action'] {
+    height: 2.85rem !important;
+    font-size: 0.98rem !important;
+    border-radius: 6px !important;
+  }
+
+  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-dots'] {
+    bottom: 0.6rem !important;
   }
 
   @container style(--nfx-mobile-hero-card: 0) {
@@ -3585,15 +3742,87 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
       width: 100% !important;
       max-width: none !important;
       margin: 0 0 1.25rem !important;
+      border-radius: 0 !important;
     }
   }
 
+  /* ── 4c. Tablet Detail Page (horizontal actions, readable synopsis, 2-col meta) */
   html:not([data-tv]) [data-ui='item-page']:not([data-type='BoxSet']) > [data-ui='item-body'] {
-    padding: 0.9rem 1.5rem calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 1.25rem var(--nfx-gutter) calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 1.65rem;
+  }
+
+  html:not([data-tv]) body:has([data-ui='top-tabs']) [data-ui='item-page']:not([data-type='BoxSet']) > [data-ui='item-body'] {
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   html:not([data-tv]) [data-ui='item-page'] [data-ui='item-logo'] {
-    max-height: 4rem !important;
+    max-height: 4.5rem !important;
+    max-width: min(24rem, 55%) !important;
+  }
+
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-title'] {
+    font-size: 1.85rem !important;
+  }
+
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-meta'] {
+    font-size: 0.95rem !important;
+  }
+
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-genres'],
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-genre'] {
+    font-size: 0.88rem !important;
+  }
+
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='overview-text'] {
+    max-width: 46rem !important;
+    font-size: 0.98rem !important;
+    line-height: 1.55;
+  }
+
+  /* Horizontal action row: proportional Play + Trailers + circular icons */
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-actions'] {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    margin-top: 0.5rem !important;
+  }
+
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-actions'] > div:has([data-name='play']) {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-actions'] [data-ui='item-action'][data-name='play'] {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    min-width: 9.5rem !important;
+    height: 2.85rem !important;
+    padding-inline: 1.85rem !important;
+    border-radius: 6px !important;
+    font-size: 1rem !important;
+  }
+
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-actions'] [data-ui='item-action'][data-name='restart'] {
+    width: 2.85rem !important;
+    height: 2.85rem !important;
+    border-radius: 6px !important;
+  }
+
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-actions'] [data-ui='item-action'][data-name='trailer'] {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    height: 2.85rem !important;
+    padding-inline: 1.35rem !important;
+    border-radius: 6px !important;
+    font-size: 0.95rem !important;
+  }
+
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-details'] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem 2rem !important;
   }
 }
 
