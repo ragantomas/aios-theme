@@ -2496,16 +2496,22 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     display: none !important;
   }
 
-  /* Top clearance for browsing pages when mobile-nav top bar is present */
+  /* Top clearance for browsing pages when mobile-nav top bar is present
+     (AIOStreams already applies safe-area-inset-top inside pages, so only add top-bar delta) */
   html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page]:not([inert]):not([data-page='home']):not([data-page='item']):not([data-page='player']):not([data-page='sign-in']),
   html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page='home']:not([inert]):not(:has([data-ui='hero'])) {
-    padding-top: calc(var(--nfx-m-top-offset) + 0.35rem) !important;
+    padding-top: calc(var(--nfx-m-top-h) - 0.95rem) !important;
   }
 
   /* Opt-out: --nfx-mobile-topbar: 0 */
   @container style(--nfx-mobile-topbar: 0) {
     html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) {
       --nfx-m-top-offset: env(safe-area-inset-top, 0px);
+    }
+
+    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page]:not([inert]):not([data-page='home']):not([data-page='item']):not([data-page='player']):not([data-page='sign-in']),
+    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page='home']:not([inert]):not(:has([data-ui='hero'])) {
+      padding-top: 0 !important;
     }
 
     html:not([data-tv]):not(.playing) [data-ui='mobile-nav']::before,
