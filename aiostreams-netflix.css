@@ -65,22 +65,22 @@
   /* Dynamické ambientné pozadie za mobilnou Hero kartou z --art-tint (0 = čisté #141414) */
   --nfx-mobile-ambient: 1;
 
-  /* Mobilný Hero štýl (< 640px):
+  /* Mobilný a tabletový Hero štýl (< 1024px):
      1 = orámovaná zaoblená vertikálna Netflix iOS karta s tlačidlami vnútri (default)
      0 = pôvodný full-bleed Hero od okraja po okraj */
   --nfx-mobile-hero-card: 1;
 
-  /* Spodná navigácia na mobile (< 1024px, opt-in):
+  /* Spodná navigácia na mobile a tablete (< 1024px, opt-in):
      0 = plnošírková matná spodná lišta zarovnaná k safe-area ako vo videu (default)
      1 = plávajúca zaoblená sklenená pilulka */
   --nfx-mobile-nav-pill: 0;
 
-  /* Textové názvy pod plagátmi v riadkoch na mobilnom Home (< 640px, opt-in):
+  /* Textové názvy pod plagátmi v riadkoch na mobilnom & tabletovom Home (< 1024px, opt-in):
      0 = skryté čisté plagáty ako v Netflix iOS aplikácii (default)
      1 = zobraziť textové názvy pod plagátmi */
   --nfx-mobile-poster-titles: 0;
 
-  /* Detail titulu na mobile (< 640px; 1 = default kompaktný 16:9 Netflix iOS):
+  /* Detail titulu na mobile a tablete (< 1024px; 1 = default kompaktný 16:9 Netflix iOS):
      1 = kompaktný 16:9 rámček hore, vľavo zarovnaný nadpis a bezrámové rýchle akcie
      0 = celoobrazovkový full-bleed detail s veľkým centrovaným logom (opt-out) */
   --nfx-mobile-detail-box: 1;
@@ -181,9 +181,10 @@
   --nfx-window-buttons-room: 11rem;
   --nfx-search-offset: 7.5rem;
 
-  /* Mobile top bar */
+  /* Mobile & Tablet top bar + detail header height */
   --nfx-m-top-h: 3.1rem;
   --nfx-m-top-offset: env(safe-area-inset-top, 0px);
+  --nfx-m-detail-h: 56.25vw;
 
   /* Progress bar (Figma: thin crisp 3px #F50723 bar) */
   --nfx-progress-height: 3px;
@@ -2607,8 +2608,8 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 }
 
-/* ── 2. Phone Home (< 640px) — Dynamic Ambient Wash & Hero Card ─────── */
-@media (max-width: 639.98px) {
+/* ── 2. Mobile & Tablet Home (< 1024px) — Dynamic Ambient Wash & Hero Card ── */
+@media (max-width: 1023.98px) {
   html:not([data-tv]) [data-page='home']:not([inert]) {
     z-index: 1;
     padding-top: 0 !important;
@@ -2905,8 +2906,8 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 }
 
-/* ── 3. Phone Title Detail (< 640px) — Compact 16:9 Netflix iOS (Default) */
-@media (max-width: 639.98px) {
+/* ── 3. Mobile & Tablet Title Detail (< 1024px) — Compact 16:9 Netflix iOS (Default) */
+@media (max-width: 1023.98px) {
   html:not([data-tv]) [data-page='item']:not([inert]),
   html:not([data-tv]) [data-ui='item-page'] {
     width: 100% !important;
@@ -2925,11 +2926,11 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     position: relative !important;
     z-index: 2;
     display: flow-root !important;
-    padding-top: calc(var(--nfx-m-top-offset) + 56.25vw) !important;
+    padding-top: calc(var(--nfx-m-top-offset) + var(--nfx-m-detail-h)) !important;
     background: linear-gradient(to bottom,
         transparent 0,
-        transparent calc(var(--nfx-m-top-offset) + 56.25vw),
-        var(--nfx-bg) calc(var(--nfx-m-top-offset) + 56.25vw)) !important;
+        transparent calc(var(--nfx-m-top-offset) + var(--nfx-m-detail-h)),
+        var(--nfx-bg) calc(var(--nfx-m-top-offset) + var(--nfx-m-detail-h))) !important;
     box-sizing: border-box !important;
   }
 
@@ -2942,9 +2943,9 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     bottom: auto !important;
     z-index: 1 !important;
     width: 100% !important;
-    height: 56.25vw !important;
-    max-height: 56.25vw !important;
-    aspect-ratio: 16 / 9;
+    height: var(--nfx-m-detail-h) !important;
+    max-height: var(--nfx-m-detail-h) !important;
+    aspect-ratio: auto;
     border-radius: 0 !important;
     background: transparent !important;
     transform: none !important;
@@ -2992,8 +2993,8 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     bottom: auto !important;
     z-index: 1;
     width: 100vw !important;
-    height: 56.25vw !important;
-    aspect-ratio: 16 / 9 !important;
+    height: var(--nfx-m-detail-h) !important;
+    aspect-ratio: auto !important;
     border-radius: 0 !important;
     overflow: hidden !important;
     background: transparent !important;
@@ -3011,7 +3012,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     top: var(--nfx-m-top-offset) !important;
     left: 0 !important;
     right: 0 !important;
-    height: 56.25vw !important;
+    height: var(--nfx-m-detail-h) !important;
     align-items: flex-start !important;
     justify-content: space-between !important;
     padding: 0.5rem 0.75rem !important;
@@ -3528,90 +3529,45 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 }
 
-/* ── 4. Tablet Layout (640px – 1023.98px) ───────────────────────────── */
+/* ── 4. Tablet Proportions (640px – 1023.98px) ────────────────────────
+   Keeps the exact Netflix iOS mobile design while sizing the Hero card
+   and 16:9 detail header gracefully for larger tablet viewports. */
 @media (min-width: 640px) and (max-width: 1023.98px) {
-  html:not([data-tv]) [data-page='home']:not([inert]) {
-    padding-top: 0 !important;
+  :root {
+    --nfx-m-detail-h: min(56.25vw, 46vh, 26rem);
   }
 
+  /* Centered framed Netflix iOS billboard card floating over dynamic ambient wash */
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) {
-    margin: calc(env(safe-area-inset-top, 0px) + 0.5rem) 1rem 0 !important;
-    width: auto !important;
-    height: min(30rem, max(20rem, calc((100vw - 2rem) / var(--nfx-hero-art-ratio)))) !important;
-    border-radius: 1.25rem !important;
-    border: 1px solid var(--nfx-hero-edge);
-    box-shadow: 0 20px 42px -16px rgb(0 0 0 / 0.92);
-    overflow: hidden;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='backdrop-frame'] {
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    aspect-ratio: var(--nfx-hero-art-ratio);
-    -webkit-mask-image: var(--nfx-hero-mask) !important;
-    mask-image: var(--nfx-hero-mask) !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-art'] {
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-shade'][data-name='bottom'] {
-    display: none !important;
-  }
-
-  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-shade'][data-name='side'] {
-    inset: 0 auto 0 0;
-    width: var(--nfx-hero-shade-width);
-    max-width: 100%;
-    background: var(--nfx-hero-side-shade) !important;
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
+    width: min(32rem, calc(100% - 3rem)) !important;
+    max-width: 32rem !important;
+    height: clamp(24rem, 58vh, 36rem) !important;
+    margin: calc(var(--nfx-m-top-offset) + 0.5rem) auto 0.85rem !important;
+    border-radius: 16px !important;
   }
 
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-content'] {
-    max-width: min(60%, 36rem) !important;
-    padding-inline: 1.5rem !important;
-    padding-bottom: 2.5rem !important;
+    padding: 0 1.25rem 1.55rem !important;
   }
 
-  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-dots'] {
-    padding: 0.4rem 0.65rem;
-    border-radius: 9999px;
-    background: rgb(0 0 0 / 0.52);
+  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-logo'] {
+    max-height: 6rem !important;
   }
 
-  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-action'] {
-    height: 2.75rem;
-    border-radius: var(--nfx-btn-radius);
+  @container style(--nfx-mobile-hero-card: 0) {
+    html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 0 1.25rem !important;
+    }
   }
 
-  html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-backdrop'] {
-    height: clamp(18rem, 48vw, 24rem) !important;
-    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%) !important;
-    mask-image: linear-gradient(to bottom, #000 58%, transparent 100%) !important;
-    transition: opacity 320ms ease;
+  html:not([data-tv]) [data-ui='item-page']:not([data-type='BoxSet']) > [data-ui='item-body'] {
+    padding: 0.9rem 1.5rem calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 
-  html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-backdrop'] [data-ui='backdrop-frame'],
-  html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-backdrop'] [data-ui='item-backdrop-image'],
-  html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-backdrop'] img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-  }
-
-  html:not([data-tv]) [data-page='item']:not([inert]) [data-ui='item-trailer-hint'] {
-    padding-top: calc(var(--nfx-m-top-offset) + 0.6rem) !important;
-    align-items: flex-start !important;
-    justify-content: space-between !important;
-    background: linear-gradient(180deg, rgb(0 0 0 / 0.6) 0%, transparent 45%) !important;
-  }
-
-  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-body'] {
-    padding-inline: 1.5rem !important;
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-logo'] {
+    max-height: 4rem !important;
   }
 }
 
