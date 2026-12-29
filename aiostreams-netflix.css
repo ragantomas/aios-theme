@@ -780,7 +780,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
    ========================================================================== */
 
 /* ── 1. Always-Visible Top Navigation Bar (Figma: 68px, 14px links) ─── */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   /* Pin top bar permanently during browsing (only html.playing hides it) */
   html:not([data-tv]):not(.playing) [data-ui='top-tabs'] {
     position: fixed !important;
@@ -942,7 +942,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* Top bar turns solid dark smoothly on scroll (where supported) */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   @supports (animation-timeline: scroll()) {
     html:not([data-tv]):not(.playing)[data-nav='top'] [data-ui='top-tabs'] {
       animation: nfx-pc-bar-solid linear both;
@@ -965,7 +965,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* ── 1b. Always-Visible Desktop Sidebar ([data-nav='sidebar']) ───────── */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   html:not([data-tv]):not(.playing) [data-ui='sidebar'] {
     opacity: 1 !important;
     visibility: visible !important;
@@ -998,7 +998,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* ── 2. Home Hero — Default Classic Figma Netflix Web (Full-bleed 16:9) */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   /* Disable half-speed parallax lag on desktop hero & backdrop */
   html:not([data-tv]) [data-ui='hero-backdrops'],
   html:not([data-tv]) [data-ui='item-backdrop'] {
@@ -1132,7 +1132,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* Subtle hover brightness on full-bleed hero backdrop */
-@media (hover: hover) and (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-art'] {
     transition: filter 320ms ease;
   }
@@ -1143,7 +1143,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* ── 3. Home Hero — Opt-in Rounded Card (--nfx-pc-hero-rounded: 1) ──── */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   @container style(--nfx-pc-hero-rounded: 1) {
     html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) {
       width: auto !important;
@@ -1223,7 +1223,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* ── 4. Home Media Rows & Clean Figma Web Cards (No White Ring on PC) ─ */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   html:not([data-tv]) [data-page='home'] [data-ui='home-rows'] > :not([hidden]) ~ :not([hidden]) {
     margin-top: 2.25rem !important;
   }
@@ -1273,7 +1273,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 }
 
-@media (hover: hover) and (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   html:not([data-tv]) [data-ui='poster-card-image'],
   html:not([data-tv]) [data-ui='wide-card-image'] {
     transition: transform 220ms var(--nfx-ease), box-shadow 220ms var(--nfx-ease);
@@ -1293,7 +1293,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* ── 5. Netflix Hover Preview Popup (Figma: Hover Card) ─────────────── */
-@media (hover: hover) and (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   html:not([data-tv]) [data-ui='card-preview'],
   html:not([data-tv]) [data-ui='open-card'] {
     background: var(--nfx-surface) !important;
@@ -1428,7 +1428,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 /* ── 6. Title Detail — Figma 850px Centered Modal (Default ON) ────────
    Written without @container style gate so Firefox/Safari/older engines
    always render the modal. Set --nfx-modal: 0 to opt out. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   /* Blurred & dimmed background page retaining its saved scroll offset */
   html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert])) [data-page][inert][data-back-to]:not([data-page='item']),
   html:not([data-tv]):not(.playing)[data-nav='top']:has([data-page='item']:not([inert])):has([data-page='item'][data-back-to]) [data-page='home'][inert] {
@@ -1917,7 +1917,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* ── 7. PC Episodes (Figma #333333 active), Seasons & 3-Col Similar ─── */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   /* Compact pill-style season picker */
   html:not([data-tv]) [data-ui='item-page'] [data-row='seasons'] [data-ui='media-row-item'] {
     flex: 0 0 auto !important;
@@ -2156,7 +2156,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* ── 8. PC Search Results Grid ──────────────────────────────────────── */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   html:not([data-tv]) div.max-w-xl:has([data-ui='search-input']),
   html:not([data-tv]) [data-ui='search-suggestions'],
   html:not([data-tv]) [data-ui='search-history'],
@@ -2181,7 +2181,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* ==========================================================================
-   04. Mobile & Tablet (html:not([data-tv]), < 1024px)
+   04. Mobile & Tablet (html:not([data-tv]), < 1024px or pointer: coarse)
    --------------------------------------------------------------------------
    - Full-width docked frosted-glass bottom nav + safe-area (opt-in pill: --nfx-mobile-nav-pill: 1)
    - Transparent top bar over Home ambient wash -> frosted glass on scroll
@@ -2190,11 +2190,11 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
    - Phone Detail (default): compact 16:9 Netflix iOS box, left-aligned meta,
      full-width Play & secondary buttons, borderless quick actions, clean episodes
    - Opt-out full-bleed detail: --nfx-mobile-detail-box: 0
-   - Always-visible tablet touch-rail & tablet layout (640px – 1023.98px)
+   - Always-visible tablet touch-rail & tablet proportions (640px+ / iPad landscape)
    ========================================================================== */
 
 /* ── 1. Always-Visible Full-Width Frosted Bottom Nav (< 1024px) ─────── */
-@media (max-width: 1023.98px) {
+@media (max-width: 1023.98px), (pointer: coarse) {
   html:not([data-tv]):not(.playing) [data-ui='mobile-nav'] {
     position: fixed !important;
     bottom: 0 !important;
@@ -2609,7 +2609,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* ── 2. Mobile & Tablet Home (< 1024px) — Dynamic Ambient Wash & Hero Card ── */
-@media (max-width: 1023.98px) {
+@media (max-width: 1023.98px), (pointer: coarse) {
   html:not([data-tv]) [data-page='home']:not([inert]) {
     z-index: 1;
     padding-top: 0 !important;
@@ -2907,7 +2907,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 }
 
 /* ── 3. Mobile & Tablet Title Detail (< 1024px) — Compact 16:9 Netflix iOS (Default) */
-@media (max-width: 1023.98px) {
+@media (max-width: 1023.98px), (pointer: coarse) {
   html:not([data-tv]) [data-page='item']:not([inert]),
   html:not([data-tv]) [data-ui='item-page'] {
     width: 100% !important;
@@ -3529,12 +3529,38 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 }
 
-/* ── 4. Tablet Proportions (640px – 1023.98px) ────────────────────────
+/* ── 4. Tablet Proportions (640px – 1023.98px & wide touch iPads) ────
    Keeps the exact Netflix iOS mobile design while sizing the Hero card
-   and 16:9 detail header gracefully for larger tablet viewports. */
-@media (min-width: 640px) and (max-width: 1023.98px) {
+   and 16:9 detail header gracefully for larger tablet viewports (incl. iPad landscape >= 1024px). */
+@media (min-width: 640px) and (max-width: 1023.98px), (min-width: 640px) and (pointer: coarse) {
   :root {
     --nfx-m-detail-h: min(56.25vw, 46vh, 26rem);
+  }
+
+  /* Fallback nav styling when wide iPads (>= 1024px) render top-tabs or sidebar */
+  html:not([data-tv]):not(.playing) body:has([data-ui='top-tabs']) {
+    --nfx-m-top-offset: calc(env(safe-area-inset-top, 0px) + var(--nfx-header-h));
+  }
+
+  html:not([data-tv]):not(.playing) [data-ui='top-tabs'] {
+    background: rgb(16 16 16 / 0.88) !important;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(1.4) !important;
+    backdrop-filter: blur(20px) saturate(1.4) !important;
+  }
+
+  html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='top-tabs'] {
+    background: transparent !important;
+    border-bottom: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not([data-tv]):not(.playing) [data-ui='sidebar'] {
+    background: var(--nfx-nav-mobile-bg) !important;
+    border-inline-end: 1px solid rgb(255 255 255 / 0.08) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
   /* Centered framed Netflix iOS billboard card floating over dynamic ambient wash */
