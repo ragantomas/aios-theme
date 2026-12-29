@@ -2551,7 +2551,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 
   /* Cancel desktop parallax offset on narrow screens */
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-backdrops'] {
-    top: 0;
+    top: 0 !important;
     animation: none !important;
     transform: none !important;
   }
@@ -2614,21 +2614,63 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     background: transparent !important;
   }
 
-  /* Dynamic per-title ambient background wash (requires Background from artwork / Art wash) */
+  /* Eliminate any inherited top gap / flex-end push on Home wrappers above the Hero card */
+  html:not([data-tv]):not(.playing) body [data-page='home']:not([inert]):has([data-ui='hero']:not([data-follow])) {
+    position: relative !important;
+    z-index: 1;
+    top: 0 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    justify-content: flex-start !important;
+    background: transparent !important;
+  }
+
+  html:not([data-tv]):not(.playing) body :has(> [data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])),
+  html:not([data-tv]):not(.playing) [data-page='home']:not([inert]) > :has(> [data-ui='hero']:not([data-follow])) {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    top: 0 !important;
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+    align-content: flex-start !important;
+  }
+
+  /* Dynamic per-title ambient background wash (requires Background from artwork / Art wash)
+     Uses smooth transitionable background-color (--art-tint) + native cross-fading <canvas> wash */
   html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash'] {
     display: block !important;
     position: fixed !important;
     inset: 0 !important;
     z-index: 0 !important;
+    overflow: hidden !important;
     pointer-events: none !important;
-    background-color: var(--nfx-bg) !important;
-    background-image: linear-gradient(180deg, var(--art-tint, #243b4a) 0%, var(--nfx-bg) 82%) !important;
-    background-image: linear-gradient(180deg,
-        color-mix(in srgb, var(--art-tint, #243b4a) 72%, #0c0c0c) 0%,
-        color-mix(in srgb, var(--art-tint, #243b4a) 52%, #101010) 40%,
-        color-mix(in srgb, var(--art-tint, #243b4a) 20%, var(--nfx-bg)) 68%,
-        var(--nfx-bg) 86%) !important;
-    transition: opacity 320ms var(--nfx-ease);
+    background-color: var(--art-tint, #243b4a) !important;
+    background-image: none !important;
+    transition: background-color 750ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms var(--nfx-ease) !important;
+  }
+
+  html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash'] canvas {
+    display: block !important;
+    position: absolute !important;
+    inset: -12% !important;
+    width: 124% !important;
+    height: 124% !important;
+    object-fit: cover !important;
+    opacity: 0.78 !important;
+    filter: blur(44px) saturate(1.45) brightness(0.92) !important;
+    pointer-events: none !important;
+  }
+
+  html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgb(0 0 0 / 0.14) 0%,
+        rgb(12 12 12 / 0.34) 44%,
+        rgb(20 20 20 / 0.86) 70%,
+        var(--nfx-bg) 86%);
+    pointer-events: none;
   }
 
   @supports (animation-timeline: scroll()) {
@@ -2681,6 +2723,11 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
       display: none !important;
     }
 
+    html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash'] canvas,
+    html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash']::after {
+      display: none !important;
+    }
+
     html:not([data-tv]):not(.playing):not([data-art-wash]) [data-page='home']:not([inert]):has([data-ui='hero']:not([data-follow])),
     html:not([data-tv]):not(.playing) body:not(:has([data-ui='art-wash'])) [data-page='home']:not([inert]):has([data-ui='hero']:not([data-follow])) {
       background: transparent !important;
@@ -2693,9 +2740,15 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 
   /* Framed Rounded Vertical Netflix iOS Hero Card (Default ON) */
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) {
-    margin: calc(var(--nfx-m-top-offset) + 0.5rem) 1.25rem 0.6rem !important;
+    position: relative !important;
+    top: 0 !important;
+    inset-block-start: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    min-height: 0 !important;
+    margin: calc(var(--nfx-m-top-offset) + 0.15rem) 1.15rem 0.65rem !important;
     width: auto !important;
-    height: clamp(25rem, 116vw, 32.5rem) !important;
+    height: clamp(24rem, 114vw, 31rem) !important;
     border-radius: 14px !important;
     border: 1px solid rgb(255 255 255 / 0.22) !important;
     box-shadow: 0 22px 46px -12px rgb(0 0 0 / 0.72), 0 4px 16px rgb(0 0 0 / 0.35) !important;
@@ -2703,7 +2756,13 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     background: #181818 !important;
   }
 
+  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-backdrops'],
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-art'] {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
     -webkit-mask-image: none !important;
     mask-image: none !important;
   }
@@ -2714,6 +2773,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     width: 100% !important;
     height: 100% !important;
     max-width: none !important;
+    max-height: none !important;
     object-fit: cover !important;
     object-position: center 18% !important;
     -webkit-mask-image: none !important;
@@ -2724,15 +2784,24 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     display: none !important;
   }
 
+  /* Override Tailwind h-1/2 so bottom shade anchors cleanly to the bottom 60% (no 50% seam) */
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-shade'][data-name='bottom'] {
-    inset: 0 !important;
+    position: absolute !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 60% !important;
+    max-height: none !important;
     background: linear-gradient(to top,
-        rgb(10 10 10 / 0.92) 0%,
-        rgb(10 10 10 / 0.7) 28%,
-        rgb(10 10 10 / 0.22) 52%,
-        transparent 72%) !important;
+        rgb(10 10 10 / 0.94) 0%,
+        rgb(10 10 10 / 0.78) 38%,
+        rgb(10 10 10 / 0.32) 70%,
+        transparent 100%) !important;
     -webkit-mask-image: none !important;
     mask-image: none !important;
+    pointer-events: none;
   }
 
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-content'] {
@@ -2773,6 +2842,19 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     font-size: 0.78rem !important;
     color: rgb(255 255 255 / 0.92);
     gap: 0.2rem 0.45rem;
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
+  }
+
+  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-meta'] [data-name='year'] {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-meta'] [data-ui='score'] {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: inherit;
   }
 
   /* Two equal side-by-side buttons inside card: Play (white) + Info (dark glass) */
@@ -2794,8 +2876,10 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-action'][data-name='info'] {
-    background: rgb(48 48 52 / 0.74) !important;
-    border: 1px solid rgb(255 255 255 / 0.14) !important;
+    background: rgb(54 54 58 / 0.82) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgb(255 255 255 / 0.16) !important;
     color: #ffffff !important;
   }
 
