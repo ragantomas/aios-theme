@@ -185,6 +185,7 @@
   --nfx-m-top-h: 3.1rem;
   --nfx-m-top-offset: env(safe-area-inset-top, 0px);
   --nfx-m-detail-h: 56.25vw;
+  --nfx-m-hero-h: clamp(24.5rem, 118vw, 31.5rem);
 
   /* Progress bar (Figma: thin crisp 3px #F50723 bar) */
   --nfx-progress-height: 3px;
@@ -400,6 +401,19 @@ html:not([data-tv]) ::-webkit-scrollbar {
   color: var(--nfx-text-muted);
   font-weight: 400;
   line-height: 1.25;
+}
+
+/* Hide title, episode & metadata beneath Continue Watching / Next Up / Upcoming cards on all devices */
+[data-ui='media-row']:is([data-row='resume'], [data-row='next-up'], [data-row='upcoming']) :is(
+  [data-ui='wide-card-text'],
+  [data-ui='wide-card-title'],
+  [data-ui='wide-card-subtitle'],
+  [data-ui='wide-card-meta'],
+  [data-ui='poster-card-text'],
+  [data-ui='poster-card-title'],
+  [data-ui='poster-card-subtitle']
+) {
+  display: none !important;
 }
 
 /* Unwatched episode count pill */
@@ -2265,7 +2279,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 
   /* Bottom clearance so content scrolls cleanly past docked bottom bar */
-  html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page]:not([inert]):not([data-page='player']):not([data-page='sign-in']) {
+  html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']):not(:has([data-ui='top-tabs'])) [data-page]:not([inert]):not([data-page='player']):not([data-page='sign-in']) {
     padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 
@@ -2312,7 +2326,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
       border-radius: 9999px !important;
     }
 
-    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page]:not([inert]):not([data-page='player']):not([data-page='sign-in']) {
+    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']):not(:has([data-ui='top-tabs'])) [data-page]:not([inert]):not([data-page='player']):not([data-page='sign-in']) {
       padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
     }
   }
@@ -2339,7 +2353,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   /* ── 1c. Always-Visible Netflix Mobile Top Bar (Default ON) ─────────
      Written without @container style gate so older iOS / WebViews render it.
      Set --nfx-mobile-topbar: 0 to opt out. */
-  html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) {
+  html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']):not(:has([data-ui='top-tabs'])) {
     --nfx-m-top-offset: calc(env(safe-area-inset-top, 0px) + var(--nfx-m-top-h));
   }
 
@@ -2499,19 +2513,19 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 
   /* Top clearance for browsing pages when mobile-nav top bar is present
      (AIOStreams already applies safe-area-inset-top inside pages, so only add top-bar delta) */
-  html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page]:not([inert]):not([data-page='home']):not([data-page='item']):not([data-page='player']):not([data-page='sign-in']),
-  html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page='home']:not([inert]):not(:has([data-ui='hero'])) {
+  html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']):not(:has([data-ui='top-tabs'])) [data-page]:not([inert]):not([data-page='home']):not([data-page='item']):not([data-page='player']):not([data-page='sign-in']),
+  html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']):not(:has([data-ui='top-tabs'])) [data-page='home']:not([inert]):not(:has([data-ui='hero'])) {
     padding-top: calc(var(--nfx-m-top-h) - 0.95rem) !important;
   }
 
   /* Opt-out: --nfx-mobile-topbar: 0 */
   @container style(--nfx-mobile-topbar: 0) {
-    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) {
+    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']):not(:has([data-ui='top-tabs'])) {
       --nfx-m-top-offset: env(safe-area-inset-top, 0px);
     }
 
-    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page]:not([inert]):not([data-page='home']):not([data-page='item']):not([data-page='player']):not([data-page='sign-in']),
-    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']) [data-page='home']:not([inert]):not(:has([data-ui='hero'])) {
+    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']):not(:has([data-ui='top-tabs'])) [data-page]:not([inert]):not([data-page='home']):not([data-page='item']):not([data-page='player']):not([data-page='sign-in']),
+    html:not([data-tv]):not(.playing) body:has([data-ui='mobile-nav']):not(:has([data-ui='top-tabs'])) [data-page='home']:not([inert]):not(:has([data-ui='hero'])) {
       padding-top: 0 !important;
     }
 
@@ -2654,6 +2668,17 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     }
   }
 
+  /* Fade ambient wash smoothly into solid #141414 across full page width & height (no bottom/left seam) */
+  html:not([data-tv]):not(.playing) [data-page='home']:not([inert]):has([data-ui='hero']:not([data-follow])) {
+    min-height: 100dvh;
+    background: linear-gradient(180deg,
+        transparent 0,
+        transparent calc(var(--nfx-m-top-offset) + var(--nfx-m-hero-h) + 14rem),
+        rgb(20 20 20 / 0.72) calc(var(--nfx-m-top-offset) + var(--nfx-m-hero-h) + 26rem),
+        var(--nfx-bg) calc(var(--nfx-m-top-offset) + var(--nfx-m-hero-h) + 38rem),
+        var(--nfx-bg) 100%) !important;
+  }
+
   /* Subtle slate ambient fallback when Background from artwork / Art wash is turned off */
   html:not([data-tv]):not(.playing):not([data-art-wash]) [data-page='home']:not([inert]):has([data-ui='hero']:not([data-follow])),
   html:not([data-tv]):not(.playing) body:not(:has([data-ui='art-wash'])) [data-page='home']:not([inert]):has([data-ui='hero']:not([data-follow])) {
@@ -2666,12 +2691,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     z-index: 1;
     margin-top: 0 !important;
     padding-top: 0.65rem;
-    background: linear-gradient(180deg,
-        transparent 0,
-        transparent 14rem,
-        rgb(20 20 20 / 0.72) 26rem,
-        var(--nfx-bg) 38rem,
-        var(--nfx-bg) 100%);
+    background: transparent !important;
   }
 
   /* Compact vertical spacing between rows */
@@ -2686,7 +2706,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 
   /* Opt-in: show text titles under Home poster cards (--nfx-mobile-poster-titles: 1) */
   @container style(--nfx-mobile-poster-titles: 1) {
-    html:not([data-tv]) [data-page='home'] [data-ui='media-row'][data-shape='poster'] [data-ui='poster-card-text'] {
+    html:not([data-tv]) [data-page='home'] [data-ui='media-row'][data-shape='poster']:not([data-row='resume']):not([data-row='next-up']):not([data-row='upcoming']) [data-ui='poster-card-text'] {
       display: block !important;
     }
   }
@@ -2695,6 +2715,10 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   @container style(--nfx-mobile-ambient: 0) {
     html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='art-wash'] {
       display: none !important;
+    }
+
+    html:not([data-tv]):not(.playing) [data-page='home']:not([inert]):has([data-ui='hero']:not([data-follow])) {
+      background: transparent !important;
     }
 
     html:not([data-tv]):not(.playing):not([data-art-wash]) [data-page='home']:not([inert]):has([data-ui='hero']:not([data-follow])),
@@ -2717,7 +2741,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     min-height: 0 !important;
     margin: calc(var(--nfx-m-top-offset) + 0.15rem) 1.15rem 0.65rem !important;
     width: auto !important;
-    height: clamp(24.5rem, 118vw, 31.5rem) !important;
+    height: var(--nfx-m-hero-h) !important;
     border-radius: 14px !important;
     border: 1px solid rgb(255 255 255 / 0.22) !important;
     box-shadow: 0 22px 46px -12px rgb(0 0 0 / 0.72), 0 4px 16px rgb(0 0 0 / 0.35) !important;
@@ -2774,6 +2798,12 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-content'] {
+    inset-inline: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2807,6 +2837,15 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-meta'] {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    line-height: 1.35 !important;
     justify-content: center;
     font-size: 0.78rem !important;
     color: rgb(255 255 255 / 0.92);
@@ -2857,6 +2896,9 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-dots'] {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
     padding: 0;
     background: none;
     bottom: 0.4rem !important;
@@ -3537,6 +3579,8 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
 @media (min-width: 640px) and (max-width: 1023.98px), (min-width: 640px) and (pointer: coarse) {
   :root {
     --nfx-m-detail-h: min(50vw, 48vh, 26rem);
+    --nfx-m-hero-h: clamp(24rem, 58vh, 36rem);
+    --nfx-gutter: clamp(1.25rem, 2.5vw, 2.5rem);
   }
 
   /* ── 4a. Clean Netflix iPad Top Bar ([data-ui='top-tabs']) & Sidebar ─ */
@@ -3682,6 +3726,11 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     padding-top: calc(var(--nfx-header-h) + 0.5rem) !important;
   }
 
+  /* Settings uses an internal split-pane layout on wide screens — avoid extra outer bottom padding */
+  html:not([data-tv]):not(.playing) body:has([data-ui='top-tabs']) [data-page='settings']:not([inert]) {
+    padding-bottom: 0 !important;
+  }
+
   /* Clean sidebar fallback when tablet uses sidebar navigation */
   html:not([data-tv]):not(.playing) [data-ui='sidebar'] {
     background: var(--nfx-nav-mobile-bg) !important;
@@ -3698,16 +3747,20 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 
   /* ── 4b. Widescreen Framed Billboard Hero Card ────────────────────── */
+  html:not([data-tv]) [data-page='home']:not([inert]) {
+    padding-inline-start: var(--nfx-gutter) !important;
+    padding-inline-end: 0 !important;
+  }
+
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) {
     width: auto !important;
     max-width: none !important;
-    height: clamp(24rem, 58vh, 36rem) !important;
-    margin: calc(var(--nfx-m-top-offset) + 0.5rem) var(--nfx-gutter) 1.15rem !important;
+    margin: calc(var(--nfx-m-top-offset) + 0.5rem) var(--nfx-gutter) 1.15rem 0 !important;
     border-radius: 18px !important;
   }
 
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-content'] {
-    padding: 0 2rem 1.75rem !important;
+    padding: 0 2.5rem 2.25rem !important;
     gap: 0.65rem;
   }
 
@@ -3734,14 +3787,14 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   }
 
   html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-dots'] {
-    bottom: 0.6rem !important;
+    bottom: 0.65rem !important;
   }
 
   @container style(--nfx-mobile-hero-card: 0) {
     html:not([data-tv]) [data-page='home'] [data-ui='hero']:not([data-follow]) {
-      width: 100% !important;
+      width: calc(100% + var(--nfx-gutter)) !important;
       max-width: none !important;
-      margin: 0 0 1.25rem !important;
+      margin: 0 0 1.25rem calc(var(--nfx-gutter) * -1) !important;
       border-radius: 0 !important;
     }
   }
