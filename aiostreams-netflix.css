@@ -4886,61 +4886,61 @@ html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']) > 
 
 /* ── 4. PC / Desktop Player ─────────────────────────────────────────── */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  html:not([data-tv]) [data-ui='player-controls'] {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-controls'] {
     --control: clamp(2.85rem, 3.1vw, 3.35rem);
     --icon: clamp(1.6rem, 1.85vw, 1.9rem);
     --title: 1.15rem;
     --time: 0.95rem;
   }
 
-  html:not([data-tv]) [data-ui='player-top-bar'] {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-top-bar'] {
     padding: 1.5rem 2.5rem;
   }
 
-  html:not([data-tv]) [data-ui='player-clock'],
-  html:not([data-tv]) [data-ui='player-top-end'] [data-ui='player-button'][data-name='mini-player'] {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-clock'],
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-top-end'] [data-ui='player-button'][data-name='mini-player'] {
     display: none;
   }
 
-  html:not([data-tv]) [data-ui='player-bottom-bar'] {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar'] {
     padding: 3rem 2.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
   }
 
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']) > :last-child {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']) > :last-child {
     margin-top: 0.45rem;
   }
 
   /* Flat Netflix bottom bar: Play / -10 / +10 / Volume (+ title) ... Next / Episodes / Audio / Subtitles */
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) > :last-child {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) > :last-child {
     gap: 0.25rem;
     margin-top: 0.45rem;
   }
 
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) > :last-child > :first-child,
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) > :last-child > :last-child {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) > :last-child > :first-child,
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) > :last-child > :last-child {
     display: contents;
   }
 
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='play'] { order: 1; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='back'] { order: 2; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='forward'] { order: 3; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='volume'] { order: 4; margin-inline-end: auto; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='previous'] { display: none; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='next'] { order: 11; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button']:is([data-name='playlist'], [data-name='channels']) { order: 12; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='episodes'] { order: 13; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='audio'] { order: 14; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='subtitles'] { order: 15; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='versions'] { order: 16; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='chapters'] { order: 17; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='speed'] { order: 18; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='quality'] { order: 19; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='party'] { order: 20; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='picture-in-picture'] { order: 21; }
-  html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='fullscreen'] { order: 22; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='play'] { order: 1; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='back'] { order: 2; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='forward'] { order: 3; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='volume'] { order: 4; margin-inline-end: auto; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='previous'] { display: none; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='next'] { order: 11; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button']:is([data-name='playlist'], [data-name='channels']) { order: 12; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='episodes'] { order: 13; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='audio'] { order: 14; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='subtitles'] { order: 15; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='versions'] { order: 16; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='chapters'] { order: 17; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='speed'] { order: 18; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='quality'] { order: 19; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='party'] { order: 20; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='picture-in-picture'] { order: 21; }
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='fullscreen'] { order: 22; }
 
   /* Left-aligned Title & Episode Metadata next to Volume */
-  html:not([data-tv]) [data-ui='player-controls']:has([data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-title'] {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-controls']:has([data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-title'] {
     position: fixed;
     inset-inline-start: calc(2.5rem + 4 * var(--control) + 2rem);
     bottom: calc(1.5rem + var(--control) / 2 + env(safe-area-inset-bottom, 0px));
@@ -4960,11 +4960,11 @@ html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']) > 
   }
 
   /* Fade title while expanding the volume slider so text never overlaps */
-  html:not([data-tv]) [data-ui='player-controls']:has([data-ui='volume']:is(:hover, :focus-within)) [data-ui='player-title'] {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-controls']:has([data-ui='volume']:is(:hover, :focus-within)) [data-ui='player-title'] {
     opacity: 0;
   }
 
-  html:not([data-tv]) [data-ui='player-title'] [data-name='name'] {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-title'] [data-name='name'] {
     color: var(--nfx-text);
     font-size: 1.05rem;
     font-weight: 700;
@@ -4973,7 +4973,7 @@ html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']) > 
     text-shadow: 0 2px 8px rgb(0 0 0 / 0.85);
   }
 
-  html:not([data-tv]) [data-ui='player-title'] [data-name='detail'] {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-title'] [data-name='detail'] {
     color: rgb(255 255 255 / 0.78);
     font-size: 0.95rem;
     font-weight: 400;
@@ -4983,11 +4983,11 @@ html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']) > 
   }
 
   /* "10" label inside ±10s skip arrows */
-  html:not([data-tv]) [data-ui='player-button']:is([data-name='back'], [data-name='forward']) {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-button']:is([data-name='back'], [data-name='forward']) {
     position: relative;
   }
 
-  html:not([data-tv]) [data-ui='player-button']:is([data-name='back'], [data-name='forward'])::after {
+  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-button']:is([data-name='back'], [data-name='forward'])::after {
     content: '10';
     position: absolute;
     inset: 0;
@@ -5094,7 +5094,15 @@ html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']) > 
     color: var(--nfx-text);
   }
 
+  /* Keep touch player locked when iPadOS/Android trackpad triggers pointerType='mouse' in controls.tsx */
+  html:not([data-tv]) [data-ui='player-bottom-bar'] > :last-child > :first-child:not(:last-child),
+  html:not([data-tv]) [data-ui='player-bottom-bar'] > :last-child > [data-ui='volume'],
+  html:not([data-tv]) [data-ui='play-flash'] {
+    display: none;
+  }
+
   html:not([data-tv]) [data-ui='player-middle-button'][data-name='play'] {
+    display: flex;
     width: 4.5rem;
     height: 4.5rem;
     font-size: 3.25rem;
@@ -5104,9 +5112,21 @@ html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']) > 
     filter: drop-shadow(0 3px 12px rgb(0 0 0 / 0.85));
   }
 
-  html:not([data-tv]) [data-ui='player-middle-button']:is([data-name='previous'], [data-name='next']) {
+  html:not([data-tv]) [data-ui='player-middle-button']:not([data-name='play']) {
     display: none;
   }
+}
+
+/* Host fallback lock for native mobile/tablet apps if OS reports fine pointer with mouse/trackpad */
+html:not([data-tv]):is([data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar'] > :last-child > :first-child:not(:last-child),
+html:not([data-tv]):is([data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar'] > :last-child > [data-ui='volume'],
+html:not([data-tv]):is([data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-middle-button']:not([data-name='play']),
+html:not([data-tv]):is([data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='play-flash'] {
+  display: none;
+}
+
+html:not([data-tv]):is([data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-middle-button'][data-name='play'] {
+  display: flex;
 }
 
 /* Prevent stuck Radix UI tooltips on touch / non-hover devices
