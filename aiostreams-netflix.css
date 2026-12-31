@@ -927,12 +927,19 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
   font-variant-numeric: tabular-nums;
 }
 
-html:not([data-pointer-focus]) :is(a, button, summary, [role='button'], [role='tab'], [role='menuitem'], [role='option'], [role='slider'], [tabindex]:not([tabindex='-1'])):focus-visible {
+/* Respect upstream [data-focus='own'] (cards, seek-bar, episode-title, nav-item,
+   loading placeholders) & Radix focus guards so no phantom/double outlines draw */
+html:not([data-pointer-focus]) :is(a, button, summary, [role='button'], [role='tab'], [role^='menuitem'], [role='option'], [role='slider'], [tabindex]:not([tabindex='-1'])):focus-visible:not([data-focus='own']):not([data-radix-focus-guard]) {
   outline: 2px solid var(--nfx-text);
   outline-offset: 2px;
 }
 
-html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card']):focus-visible {
+/* Scrolling menus & popups clip past their padding — keep menu/option outlines inset */
+html:not([data-pointer-focus]) :is([role^='menuitem'], [role='option'], [data-ui='menu-option'], [data-ui='top-menu-page'], [data-ui='top-menu-profile']):focus-visible:not([data-focus='own']) {
+  outline-offset: -2px;
+}
+
+html:not([data-pointer-focus]) :is([data-focus='own'], [data-radix-focus-guard], [data-ui='poster-card'], [data-ui='wide-card']):focus-visible {
   outline: none;
 }
 
@@ -3743,6 +3750,8 @@ html[data-tv] :is(
   [data-ui='dialog'],
   [data-ui='top-menu'],
   [data-ui='account-menu'],
+  [data-ui='item-menu'],
+  .UI-ContextMenu__root,
   [data-ui='open-card']
 ) {
   -webkit-backdrop-filter: none !important;
@@ -3933,7 +3942,6 @@ html[data-tv]:not(.playing) [data-ui='tv-rail'] {
   visibility: visible;
   transform: none !important;
   translate: none !important;
-  pointer-events: auto;
 }
 
 html[data-tv] [data-ui='tv-rail'] [data-ui='nav-item'] {
@@ -4268,14 +4276,31 @@ html[data-tv] [data-ui='media-row-item'][data-trailer] [data-ui='open-card'] {
 /* Zero-blur TV dialog & menu pop-in */
 html[data-tv] [data-ui='dialog'],
 html[data-tv] [data-ui='top-menu'] > div:last-child,
-html[data-tv] [data-ui='account-menu'] {
+html[data-tv] [data-ui='account-menu'],
+html[data-tv] [data-ui='item-menu'] {
   animation: nfx-tv-pop 160ms var(--nfx-ease-tv) both;
 }
 
-/* Generous focus outline for all other TV buttons/controls */
-html[data-tv] :is(a, button, [role='button'], [role='tab'], [role='option'], [tabindex]:not([tabindex='-1'])):focus-visible:not([data-ui='poster-card']):not([data-ui='wide-card']):not(:is([data-ui='poster-card'], [data-ui='wide-card']) *) {
+/* Generous focus outline for standalone TV controls (exclude [data-focus='own'],
+   Radix focus guards, and scrolling menu items which clip outward offsets) */
+html[data-tv] :is(a, button, [role='button'], [role='tab'], [tabindex]:not([tabindex='-1'])):focus-visible:not([data-focus='own']):not([data-radix-focus-guard]):not([role^='menuitem']):not([role='option']):not([data-ui='menu-option']):not([data-ui='top-menu-page']):not([data-ui='top-menu-profile']):not([data-ui='poster-card']):not([data-ui='wide-card']):not(:is([data-ui='poster-card'], [data-ui='wide-card'], [data-ui='item-menu'], .UI-ContextMenu__root, .UI-DropdownMenu__root) *) {
   outline-width: 3px !important;
   outline-offset: 3px !important;
+}
+
+/* Crisp inset TV focus inside scrolling context/dropdown/select menus (never clips left/right) */
+html[data-tv] :is(
+  [role^='menuitem'],
+  [role='option'],
+  [data-ui='menu-option'],
+  [data-ui='top-menu-page'],
+  [data-ui='top-menu-profile'],
+  [data-ui='item-menu'] :is(button, a, [role^='menuitem']),
+  .UI-ContextMenu__item,
+  .UI-DropdownMenu__item
+):focus-visible:not([data-focus='own']) {
+  outline: 2px solid var(--nfx-text) !important;
+  outline-offset: -2px !important;
 }
 
 @keyframes nfx-tv-open-card {
@@ -5321,6 +5346,16 @@ html[data-tv] [data-ui='seek-bar-thumb'] {
   height: 20px;
 }
 
+html[data-tv] [data-ui='seek-bar']:focus-visible [data-ui='seek-bar-thumb'] {
+  box-shadow: 0 0 0 3px var(--nfx-text), 0 0 12px rgb(245 7 35 / 0.75);
+}
+
+html[data-tv] [data-ui='player-time']:focus-visible {
+  background-color: rgb(255 255 255 / 0.22);
+  color: var(--nfx-text);
+  box-shadow: inset 0 0 0 2px var(--nfx-text);
+}
+
 /* Extra bottom room so focused TV controls never kiss the viewport bottom edge */
 html[data-tv] [data-ui='player-bottom-bar'] {
   padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
@@ -5612,6 +5647,21 @@ img[data-ui='version-badge'] {
   background-color: var(--nfx-surface);
   border: 1px solid var(--nfx-border);
   border-radius: 6px;
+}
+
+[data-ui='item-menu'],
+.UI-ContextMenu__root {
+  padding: 0.35rem;
+}
+
+.UI-ContextMenu__item {
+  border-radius: 6px;
+  color: var(--nfx-text-soft);
+}
+
+.UI-ContextMenu__item:is(:hover, :focus-visible, [data-highlighted]) {
+  background-color: rgb(255 255 255 / 0.12);
+  color: var(--nfx-text);
 }
 
 /* Clean Profile Menu: remove "Switch profile" ("Zmeniť užívateľa") */
