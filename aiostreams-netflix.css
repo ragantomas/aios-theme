@@ -230,7 +230,7 @@
   --nfx-episode-current-bg: var(--nfx-surface-active);
 
   /* PC & TV cards / TV hero */
-  --nfx-tv-hero-h: clamp(20rem, 68vh, 46rem);
+  --nfx-tv-hero-h: clamp(19rem, 62vh, 41rem);
   --nfx-poster-basis: 12rem;
   --nfx-wide-basis: 22rem;
 
@@ -752,6 +752,7 @@ html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-page='item']:not([inert
     left: 0;
     right: 0;
     z-index: 60;
+    height: calc(env(safe-area-inset-top, 0px) + var(--nfx-header-h));
     min-height: calc(env(safe-area-inset-top, 0px) + var(--nfx-header-h));
     padding-top: env(safe-area-inset-top, 0px);
     opacity: 1;
@@ -2214,6 +2215,8 @@ html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card'
   }
 
   html:not([data-tv]) [data-ui='mobile-nav'] [data-ui='avatar'] {
+    width: 1.45rem;
+    height: 1.45rem;
     border-radius: 4px;
   }
 
@@ -2304,6 +2307,23 @@ html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card'
       animation-timeline: scroll(root);
       animation-range: 0 6rem;
     }
+  }
+
+  /* Fallback for Firefox & Safari < 26 without scroll-driven animations */
+  @supports not (animation-timeline: scroll()) {
+    html:not([data-tv]):not(.playing) body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='mobile-nav']:not([data-column])::before {
+      background-color: rgb(16 16 16 / 0.78);
+      border-bottom-color: rgb(255 255 255 / 0.06);
+      -webkit-backdrop-filter: blur(18px) saturate(1.35);
+      backdrop-filter: blur(18px) saturate(1.35);
+    }
+  }
+
+  /* Hide mobile top bar & browse icons on Title Detail so 16:9 artwork sits flush at top */
+  html:not([data-tv]):not(.playing) body:has([data-page='item']:not([inert])) [data-ui='mobile-nav']:not([data-column])::before,
+  html:not([data-tv]):not(.playing) body:has([data-page='item']:not([inert])) [data-ui='mobile-nav']:not([data-column])::after,
+  html:not([data-tv]):not(.playing) body:has([data-page='item']:not([inert])) [data-ui='mobile-nav']:not([data-column]) [data-ui='mobile-nav-item']:is([data-name='downloads'], [data-name='calendar'], [data-name='party']) {
+    display: none;
   }
 
   html:not([data-tv]):not(.playing) [data-ui='mobile-nav']:not([data-column])::after {
@@ -2462,6 +2482,7 @@ html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card'
   }
 
   html:not([data-tv]) [data-page='home']:not([inert]) {
+    display: flow-root;
     z-index: 1;
     padding-top: 0;
     margin-top: 0;
@@ -3380,6 +3401,10 @@ html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card'
     --nfx-m-top-offset: calc(env(safe-area-inset-top, 0px) + var(--nfx-m-top-h));
   }
 
+  html:not([data-tv]):not(.playing):has([data-page='item']:not([inert])) {
+    --nfx-m-top-offset: env(safe-area-inset-top, 0px);
+  }
+
   html:not([data-tv]):not(.playing) [data-page]:not([inert]):not([data-page='player']):not([data-page='sign-in']) {
     padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
   }
@@ -3545,6 +3570,13 @@ html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card'
   }
 }
 
+/* Hide dangling '|' divider before wrapped external rating badges on portrait/narrow tablets */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  html:not([data-tv]) [data-ui='item-page'] [data-ui='item-actions-divider'] {
+    display: none;
+  }
+}
+
 /* ── 4. Wide Touch iPad Navigation (>= 1024px & pointer: coarse) ──────
    Strictly keyed on html[data-nav] so TopTabs and MobileNav never collide.
    Base top-tabs & sidebar structure is inherited from 02-foundation.css. */
@@ -3552,6 +3584,10 @@ html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card'
   /* Wide touch using bottom bar ([data-nav='bar']) */
   html:not([data-tv]):not(.playing)[data-nav='bar'] {
     --nfx-m-top-offset: calc(env(safe-area-inset-top, 0px) + var(--nfx-m-top-h));
+  }
+
+  html:not([data-tv]):not(.playing)[data-nav='bar']:has([data-page='item']:not([inert])) {
+    --nfx-m-top-offset: env(safe-area-inset-top, 0px);
   }
 
   html:not([data-tv]):not(.playing)[data-nav='bar'] [data-page]:not([inert]):not([data-page='player']):not([data-page='sign-in']) {
@@ -3612,6 +3648,17 @@ html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card'
       animation: nfx-mobile-bar-solid linear both;
       animation-timeline: scroll(root);
       animation-range: 0 6rem;
+    }
+  }
+
+  /* Fallback for Firefox & Safari < 26 without scroll-driven animations */
+  @supports not (animation-timeline: scroll()) {
+    html:not([data-tv]):not(.playing)[data-nav='top'] body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='top-tabs'],
+    html:not([data-tv]):not(.playing)[data-nav='top'] body:has([data-page='home']:not([inert]) [data-ui='hero']:not([data-follow])) [data-ui='top-tabs'][data-style] {
+      background-color: rgb(16 16 16 / 0.78);
+      border-bottom-color: rgb(255 255 255 / 0.06);
+      -webkit-backdrop-filter: blur(18px) saturate(1.35);
+      backdrop-filter: blur(18px) saturate(1.35);
     }
   }
 
@@ -3933,6 +3980,11 @@ html[data-tv] [data-page='home']:not([inert]) [data-ui='hero']:not([data-follow]
   transition: transform 240ms var(--nfx-ease-tv), border-color 240ms var(--nfx-ease-tv), box-shadow 240ms var(--nfx-ease-tv);
 }
 
+/* Side-rail TV has no fixed top bar — keep Hero top rounded corners intact */
+html[data-tv][data-nav='tv-rail'] [data-page='home']:not([inert]) [data-ui='hero']:not([data-follow]) {
+  margin-top: clamp(1rem, 2vh, 1.5rem);
+}
+
 html[data-tv] [data-page='home']:not([inert]) [data-ui='hero']:not([data-follow]):focus-within {
   transform: scale(1.012);
   border-color: rgb(255 255 255 / 0.45);
@@ -4121,7 +4173,11 @@ html[data-tv] [data-ui='version'] {
   transition: transform 180ms var(--nfx-ease-tv), box-shadow 180ms var(--nfx-ease-tv), filter 180ms ease;
 }
 
-/* Signature D-Pad focus pop: spring scale + double-contrast white ring + bright title */
+/* Signature D-Pad focus pop: spring scale + single rounded white ring + bright title */
+html[data-tv] :is([data-ui='poster-card'][data-focus='own'], [data-ui='wide-card'] [data-focus='own']):focus-visible {
+  outline: none !important;
+}
+
 html[data-tv] [data-ui='poster-card'][data-focus='own']:focus-visible [data-ui='poster-card-image'],
 html[data-tv] [data-ui='wide-card'] [data-focus='own']:focus-visible [data-ui='wide-card-image'] {
   transform: scale(1.055);
@@ -4146,9 +4202,11 @@ html[data-tv] [data-ui='media-row-item']:is([data-open], [data-opening]) :is([da
   transform: none;
 }
 
-html[data-tv] [data-ui='media-row-item']:is([data-open], [data-opening]) [data-focus-frame] {
-  outline-color: transparent !important;
-  box-shadow: none;
+html[data-tv] [data-ui='media-row-item']:is([data-open], [data-opening]) [data-focus-frame],
+html[data-tv] [data-ui='media-row-item']:is([data-open], [data-opening]) [data-ui='poster-card'][data-focus='own']:focus-visible [data-focus-frame],
+html[data-tv] [data-ui='media-row-item']:is([data-open], [data-opening]) [data-ui='wide-card'] [data-focus='own']:focus-visible [data-focus-frame] {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 html[data-tv] [data-ui='media-row'] [data-ui='media-row-item'][data-open] {
@@ -4195,7 +4253,7 @@ html[data-tv] [data-ui='account-menu'] {
 }
 
 /* Generous focus outline for all other TV buttons/controls */
-html[data-tv] :is(a, button, [role='button'], [role='tab'], [role='option'], [tabindex]:not([tabindex='-1'])):focus-visible:not(:is([data-ui='poster-card'], [data-ui='wide-card']) *) {
+html[data-tv] :is(a, button, [role='button'], [role='tab'], [role='option'], [tabindex]:not([tabindex='-1'])):focus-visible:not([data-ui='poster-card']):not([data-ui='wide-card']):not(:is([data-ui='poster-card'], [data-ui='wide-card']) *) {
   outline-width: 3px !important;
   outline-offset: 3px !important;
 }
@@ -4681,12 +4739,35 @@ html:not([data-tv]) .UI-DropdownMenu__root[data-ui='player-menu'] {
   background-color: var(--nfx-surface);
 }
 
+/* Hide subtitles while the Netflix Pause Screen is visible so text never overlaps "Paused" */
+body:has([data-ui='pause-screen']:is([data-visible], [aria-hidden='false'])) video::cue {
+  color: transparent !important;
+  background-color: transparent !important;
+  text-shadow: none !important;
+}
+
+body:has([data-ui='pause-screen']:is([data-visible], [aria-hidden='false'])) [data-ui='player-subtitle'] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
 /* Figma Pause Screen ("You're watching" + bottom-right "Paused") */
 [data-ui='pause-screen'] {
   background: linear-gradient(90deg, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0.22) 100%);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   isolation: isolate;
+}
+
+@media (max-width: 639.98px) {
+  [data-ui='pause-screen'] {
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.65) 0%, rgb(0 0 0 / 0.8) 55%, rgb(0 0 0 / 0.94) 100%);
+  }
+
+  [data-ui='pause-screen']::after {
+    inset-inline-end: 1.5rem;
+    bottom: max(1.75rem, env(safe-area-inset-bottom, 0px));
+  }
 }
 
 [data-ui='pause-screen']::after {
@@ -5209,11 +5290,23 @@ html[data-tv] [data-ui='seek-bar-thumb'] {
   height: 20px;
 }
 
+/* Extra bottom room so focused TV controls never kiss the viewport bottom edge */
+html[data-tv] [data-ui='player-bottom-bar'] {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Compact hollow white circle focus ring around TV player icons
+   (overrides upstream Tailwind inset-white-fill shadow & black icon text) */
+html[data-tv]:not([data-pointer-focus]) [data-ui='player-button']:focus-visible,
+html[data-tv]:not([data-pointer-focus]) [data-ui='player-middle-button']:focus-visible,
 html[data-tv] [data-ui='player-button']:focus-visible,
 html[data-tv] [data-ui='player-middle-button']:focus-visible {
-  outline: 3px solid var(--nfx-text) !important;
-  outline-offset: 3px !important;
+  background: transparent;
+  color: var(--nfx-text);
+  outline: none !important;
+  box-shadow: inset 0 0 0 2px var(--nfx-text) !important;
   border-radius: 9999px;
+  transform: scale(1.06);
 }
 
 /* !important defeats PlayerAction backdrop-blur-sm and GlassSurface inline backdropFilter */
@@ -5594,10 +5687,15 @@ img[data-ui='version-badge'] {
   transition: color 180ms var(--nfx-ease-tv), transform 180ms var(--nfx-ease-tv);
 }
 
-[data-ui='user-picker-user'] :is([data-ui='avatar'], img) {
-  border-radius: 4px;
+[data-ui='user-picker-user'] > :has([data-ui='avatar']) {
+  border-radius: 6px;
+  overflow: hidden;
   border: 3px solid transparent;
   transition: border-color 180ms var(--nfx-ease-tv), transform 180ms var(--nfx-ease-tv), box-shadow 180ms var(--nfx-ease-tv);
+}
+
+[data-ui='user-picker-user'] [data-ui='avatar'] {
+  border-radius: 4px;
 }
 
 [data-ui='user-picker-user']:is(:hover, :focus-visible) {
@@ -5605,7 +5703,7 @@ img[data-ui='version-badge'] {
   outline: none !important;
 }
 
-[data-ui='user-picker-user']:is(:hover, :focus-visible) :is([data-ui='avatar'], img) {
+[data-ui='user-picker-user']:is(:hover, :focus-visible) > :has([data-ui='avatar']) {
   border-color: var(--nfx-text);
   transform: scale(1.04);
   box-shadow: 0 12px 28px rgb(0 0 0 / 0.65);
