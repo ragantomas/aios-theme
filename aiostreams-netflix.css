@@ -233,7 +233,6 @@
   --nfx-tv-hero-h: clamp(20rem, 68vh, 46rem);
   --nfx-poster-basis: 12rem;
   --nfx-wide-basis: 22rem;
-  --open-reserve-trim: 0rem;
 
   /* Responsive cards per row (mobile default) */
   --nfx-posters: 3.15;
@@ -2194,7 +2193,7 @@ html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card'
     bottom: 0;
     height: calc(3.45rem + env(safe-area-inset-bottom, 0px));
     border-radius: 0;
-    background: rgb(16 16 16 / 0.84);
+    background: rgb(14 14 14 / 0.92);
     -webkit-backdrop-filter: blur(24px) saturate(1.5);
     backdrop-filter: blur(24px) saturate(1.5);
     border-top: 1px solid rgb(255 255 255 / 0.08);
@@ -3680,13 +3679,11 @@ html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card'
    ========================================================================== */
 
 /* ── 1. TV Performance Guard (Solid Surfaces, Zero Blur) ────────────── */
-html[data-tv] {
-  --open-reserve-trim: 2rem;
-}
-
 /* !important defeats GlassSurface Liquid Glass inline backdropFilter */
 html[data-tv] :is(
   [data-ui='top-tabs'],
+  [data-ui='top-tabs'] .glass-surface,
+  .glass-surface,
   [data-ui='tv-rail'],
   [data-ui='tv-rail'] > [data-surface],
   [data-ui='hero-action'][data-name='info'],
@@ -3765,9 +3762,21 @@ html[data-tv]:not(.playing) [data-page]:not([inert]):not([data-page='home']):not
 /* Grid row container (last child in bar, pill, and fade styles; zero :has()) */
 html[data-tv] [data-ui='top-tabs'] > :last-child {
   width: 100%;
-  grid-template-columns: 1fr auto auto 1fr;
+  grid-template-columns: minmax(auto, 1fr) auto auto minmax(auto, 1fr);
   align-items: center;
+  gap: clamp(0.4rem, 1.2vw, 1.25rem);
   padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+  padding-block: clamp(0.55rem, 1.2vh, 0.9rem);
+}
+
+/* Strip GlassSurface background/border/shadow chrome from TV top-tabs */
+html[data-tv] [data-ui='top-tabs'] > .glass-surface,
+html[data-tv] [data-ui='top-tabs'] [data-ui='top-tabs-pages'],
+html[data-tv] [data-ui='top-tabs'] [data-ui='top-tabs-end'],
+html[data-tv] [data-ui='top-tabs'] [data-ui='top-tabs-actions'] {
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 html[data-tv] [data-ui='top-tabs'] [data-ui='top-tabs-end'],
@@ -3781,7 +3790,7 @@ html[data-tv] [data-ui='top-tabs'] > :last-child > :first-child {
   grid-row: 1;
   justify-self: end;
   justify-content: flex-end;
-  min-width: clamp(4.5rem, 8vw, 7rem);
+  min-width: 0;
 }
 
 /* Centered pill navigation tabs */
@@ -3789,15 +3798,13 @@ html[data-tv] [data-ui='top-tabs'] [data-ui='top-tabs-pages'] {
   grid-column: 2;
   grid-row: 1;
   gap: clamp(0.15rem, 0.5vw, 0.35rem);
-  background: transparent;
-  border: none;
-  box-shadow: none;
 }
 
 html[data-tv] [data-ui='top-tabs-pages'] [data-ui='nav-item'] {
   height: clamp(2.15rem, 4.2vh, 2.75rem);
-  padding-inline: clamp(0.75rem, 1.4vw, 1.25rem);
-  font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+  padding-inline: clamp(0.55rem, 1.15vw, 1.15rem);
+  font-size: clamp(0.8125rem, 1.1vw, 1.0625rem);
+  white-space: nowrap;
   color: rgb(255 255 255 / 0.85);
   border-radius: 9999px;
   background: transparent;
@@ -3833,7 +3840,7 @@ html[data-tv] [data-ui='top-tabs-pages'] [data-ui='nav-item'][aria-current='page
 html[data-tv] [data-ui='top-tabs-actions'] [data-name='settings'] {
   grid-column: 3;
   grid-row: 1;
-  margin-inline-start: clamp(-0.5rem, -0.8vw, -1rem);
+  margin-inline-start: 0;
 }
 
 /* Profile avatar anchored far left (extends unified avatar/caret helper) */
@@ -4134,20 +4141,32 @@ html[data-tv] [data-ui='wide-card']:focus-within [data-ui='wide-card-title'] {
 }
 
 /* Signature Netflix 2025 TV In-Place Tile Expansion ([data-ui='open-card']) */
+/* Avoid double-scaling & double-bordering once in-place open-card takes over */
+html[data-tv] [data-ui='media-row-item']:is([data-open], [data-opening]) :is([data-ui='poster-card-image'], [data-ui='wide-card-image']) {
+  transform: none;
+}
+
+html[data-tv] [data-ui='media-row-item']:is([data-open], [data-opening]) [data-focus-frame] {
+  outline-color: transparent !important;
+  box-shadow: none;
+}
+
 html[data-tv] [data-ui='media-row'] [data-ui='media-row-item'][data-open] {
-  margin-bottom: calc(var(--open-reserve-trim) * -1);
   z-index: 12;
 }
 
 html[data-tv] [data-ui='open-card'] {
-  position: relative;
-  background: var(--nfx-surface);
+  min-width: 100%;
+  box-sizing: border-box;
   border-radius: 12px;
   border: 3px solid var(--nfx-text);
-  box-shadow: 0 20px 44px -8px rgb(0 0 0 / 0.92), 0 0 22px rgb(255 255 255 / 0.18);
   overflow: hidden;
   transform-origin: center center;
   animation: nfx-tv-open-card 240ms var(--nfx-ease-tv) both;
+}
+
+html[data-tv] [data-ui='media-row-item']:not([data-trailer]) [data-ui='open-card'] {
+  background: var(--nfx-surface);
 }
 
 html[data-tv] [data-ui='media-row-item'][data-opening] [data-ui='open-card'] {
@@ -4156,17 +4175,6 @@ html[data-tv] [data-ui='media-row-item'][data-opening] [data-ui='open-card'] {
 
 html[data-tv] [data-ui='open-card-poster'] {
   transition: opacity 260ms var(--nfx-ease-tv);
-}
-
-/* Crisp bottom scrim so expanded card title/meta stay legible over trailer or art */
-html[data-tv] [data-ui='open-card']::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 55%;
-  background: linear-gradient(0deg, rgb(20 20 20 / 0.96) 0%, rgb(20 20 20 / 0.65) 55%, transparent 100%);
-  pointer-events: none;
-  z-index: 1;
 }
 
 html[data-tv] [data-ui='open-card'] :is([data-ui='card-preview-logo'], [data-ui='card-preview-title'], [data-ui='card-preview-meta'], [data-ui='card-preview-genres'], [data-ui='card-preview-overview']) {
