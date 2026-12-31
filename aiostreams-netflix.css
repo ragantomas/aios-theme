@@ -944,6 +944,8 @@ html:not([data-pointer-focus]) :is([data-ui='poster-card'], [data-ui='wide-card'
   [data-ui='hero-action'],
   [data-ui='item-action'],
   [data-ui='download-button'],
+  [data-ui='player-button'] > svg,
+  [data-ui='player-middle-button'] > svg,
   [data-ui='card-preview'],
   [data-ui='open-card'],
   [data-ui='art-wash'],
@@ -4166,6 +4168,24 @@ html[data-tv] [data-page='home']:not([inert]) [data-ui='media-row']:is([data-sha
   max-width: none;
 }
 
+/* Generous clipping clearance on NativeRow so TV D-Pad focus ring + scale never clip on left/top/bottom */
+html[data-tv] [data-ui='media-row'] [data-nav-self-scroll] {
+  margin-inline-start: -1rem;
+  padding-top: 0.375rem;
+  margin-top: -0.375rem;
+  padding-bottom: 1rem;
+  margin-bottom: -1rem;
+}
+
+html[data-tv] [data-ui='media-row'] [data-nav-self-scroll] [data-nav-row] {
+  padding-inline-start: 1rem;
+}
+
+html[data-tv] [data-ui='media-row'] [data-ui='media-row-item']:focus-within {
+  position: relative;
+  z-index: 2;
+}
+
 html[data-tv] [data-ui='poster-card-image'],
 html[data-tv] [data-ui='wide-card-image'],
 html[data-tv] [data-ui='version'] {
@@ -4180,7 +4200,7 @@ html[data-tv] :is([data-ui='poster-card'][data-focus='own'], [data-ui='wide-card
 
 html[data-tv] [data-ui='poster-card'][data-focus='own']:focus-visible [data-ui='poster-card-image'],
 html[data-tv] [data-ui='wide-card'] [data-focus='own']:focus-visible [data-ui='wide-card-image'] {
-  transform: scale(1.055);
+  transform: scale(1.035);
   filter: brightness(1.06);
 }
 
@@ -4188,7 +4208,7 @@ html[data-tv] [data-ui='poster-card'][data-focus='own']:focus-visible [data-focu
 html[data-tv] [data-ui='wide-card'] [data-focus='own']:focus-visible [data-focus-frame] {
   outline: 3px solid var(--nfx-text) !important;
   outline-offset: 2px !important;
-  box-shadow: 0 0 0 2px var(--nfx-bg), 0 14px 32px rgb(0 0 0 / 0.8), 0 0 20px rgb(255 255 255 / 0.22);
+  box-shadow: 0 0 0 2px var(--nfx-bg), 0 8px 18px rgb(0 0 0 / 0.72), 0 0 12px rgb(255 255 255 / 0.16);
 }
 
 html[data-tv] [data-ui='poster-card'][data-focus='own']:focus-visible [data-ui='poster-card-title'],
@@ -4348,10 +4368,17 @@ html[data-tv] [data-ui='item-page'][data-type='BoxSet'] [data-ui='item-backdrop'
     [data-page='home']:not([inert]) [data-ui='hero']:not([data-follow]) [data-ui='hero-overview'],
     [data-page='home']:not([inert]) [data-ui='hero']:not([data-follow]) [data-ui='hero-art'],
     [data-ui='hero-action'],
-    [data-ui='item-action']
+    [data-ui='item-action'],
+    [data-ui='player-button'] > svg,
+    [data-ui='player-middle-button'] > svg
   ) {
     transition: none !important;
     animation: none !important;
+  }
+
+  html[data-tv] [data-ui='player-button']:focus-visible > svg,
+  html[data-tv] [data-ui='player-middle-button']:focus-visible > svg {
+    transform: none !important;
   }
 
   html[data-tv] [data-page='home']:not([inert]) [data-ui='hero']:not([data-follow]):focus-within,
@@ -4448,6 +4475,10 @@ html.playing :is([data-ui='top-tabs'], [data-ui='mobile-nav'], [data-ui='sidebar
   background: transparent;
   box-shadow: none;
   color: var(--nfx-text);
+}
+
+html:not([data-tv]) [data-ui='player-button']:hover,
+html:not([data-tv]) [data-ui='player-middle-button']:hover {
   transform: scale(1.14);
 }
 
@@ -5295,8 +5326,14 @@ html[data-tv] [data-ui='player-bottom-bar'] {
   padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
 }
 
+/* Vertical breathing room between SeekBar/LiveBar and bottom button row for D-Pad navigation */
+html[data-tv] [data-ui='player-bottom-bar'] > :last-child {
+  margin-top: 0.35rem;
+}
+
 /* Compact hollow white circle focus ring around TV player icons
-   (overrides upstream Tailwind inset-white-fill shadow & black icon text) */
+   (overrides upstream Tailwind inset-white-fill shadow & black icon text).
+   Keep button transform: none so spatial nav getBoundingClientRect() never overlaps seek-bar. */
 html[data-tv]:not([data-pointer-focus]) [data-ui='player-button']:focus-visible,
 html[data-tv]:not([data-pointer-focus]) [data-ui='player-middle-button']:focus-visible,
 html[data-tv] [data-ui='player-button']:focus-visible,
@@ -5306,7 +5343,17 @@ html[data-tv] [data-ui='player-middle-button']:focus-visible {
   outline: none !important;
   box-shadow: inset 0 0 0 2px var(--nfx-text) !important;
   border-radius: 9999px;
-  transform: scale(1.06);
+  transform: none;
+}
+
+html[data-tv] [data-ui='player-button'] > svg,
+html[data-tv] [data-ui='player-middle-button'] > svg {
+  transition: transform 150ms var(--nfx-ease-tv);
+}
+
+html[data-tv] [data-ui='player-button']:focus-visible > svg,
+html[data-tv] [data-ui='player-middle-button']:focus-visible > svg {
+  transform: scale(1.08);
 }
 
 /* !important defeats PlayerAction backdrop-blur-sm and GlassSurface inline backdropFilter */
