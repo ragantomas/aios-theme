@@ -4358,7 +4358,7 @@ html.playing :is([data-ui='top-tabs'], [data-ui='mobile-nav'], [data-ui='sidebar
 }
 
 /* Hide noisy technical buttons while keeping all useful playback controls */
-:is([data-ui='player-button'], [data-ui='player-middle-button']):is([data-name='fit'], [data-name='statistics']) {
+:is([data-ui='player-button'], [data-ui='player-middle-button']):is([data-name='fit'], [data-name='statistics'], [data-name='versions']) {
   display: none;
 }
 
@@ -4367,7 +4367,6 @@ html.playing :is([data-ui='top-tabs'], [data-ui='mobile-nav'], [data-ui='sidebar
 [data-ui='player-button'][data-name='episodes'] { order: 2; }
 [data-ui='player-button'][data-name='audio'] { order: 3; }
 [data-ui='player-button'][data-name='subtitles'] { order: 4; }
-[data-ui='player-button'][data-name='versions'] { order: 5; }
 [data-ui='player-button'][data-name='chapters'] { order: 6; }
 [data-ui='player-button'][data-name='speed'] { order: 7; }
 [data-ui='player-button'][data-name='quality'] { order: 8; }
@@ -4931,7 +4930,6 @@ html:not([data-tv]) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']) > 
   html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='episodes'] { order: 13; }
   html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='audio'] { order: 14; }
   html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='subtitles'] { order: 15; }
-  html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='versions'] { order: 16; }
   html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='chapters'] { order: 17; }
   html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='speed'] { order: 18; }
   html:not([data-tv], [data-host='ios'], [data-host='android-app'], [data-host='android'], [data-host='jellyfin-app']) [data-ui='player-bottom-bar']:has(> [data-ui='seek-bar']):has([data-ui='volume']) [data-ui='player-button'][data-name='quality'] { order: 19; }
@@ -5143,7 +5141,7 @@ html:not([data-tv]):is([data-host='ios'], [data-host='android-app'], [data-host=
 
 /* Landscape mobile & tablet (portrait + landscape): Netflix-style text labels beside bottom icons */
 @media (pointer: coarse) and (min-width: 560px) {
-  html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-button']:is([data-name='episodes'], [data-name='audio'], [data-name='subtitles'], [data-name='versions'], [data-name='speed']) {
+  html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-button']:is([data-name='episodes'], [data-name='audio'], [data-name='subtitles'], [data-name='speed']) {
     flex: 0 0 auto;
     width: auto;
     padding-inline: 0.7rem;
@@ -5152,7 +5150,7 @@ html:not([data-tv]):is([data-host='ios'], [data-host='android-app'], [data-host=
     align-items: center;
   }
 
-  html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-button']:is([data-name='episodes'], [data-name='audio'], [data-name='subtitles'], [data-name='versions'], [data-name='speed'])::after {
+  html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-button']:is([data-name='episodes'], [data-name='audio'], [data-name='subtitles'], [data-name='speed'])::after {
     font-size: 0.92rem;
     font-weight: 500;
     white-space: nowrap;
@@ -5161,13 +5159,11 @@ html:not([data-tv]):is([data-host='ios'], [data-host='android-app'], [data-host=
   html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='episodes']::after { content: 'Episodes'; }
   html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='audio']::after { content: 'Audio'; }
   html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='subtitles']::after { content: 'Subtitles'; }
-  html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='versions']::after { content: 'Versions'; }
   html:not([data-tv]) [data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='speed']::after { content: 'Speed'; }
 
   html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='episodes']::after { content: 'Epizódy'; }
   html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='audio']::after { content: 'Zvuk'; }
   html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='subtitles']::after { content: 'Titulky'; }
-  html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='versions']::after { content: 'Verzie'; }
   html:not([data-tv]):is([lang^='sk'], [lang^='cs']) [data-ui='player-bottom-bar'] [data-ui='player-button'][data-name='speed']::after { content: 'Rýchlosť'; }
 }
 
